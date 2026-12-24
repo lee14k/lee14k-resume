@@ -1,9 +1,9 @@
+import bayviewMotel from "../assets/projects/bayview-motel.webp";
 import mathPatch from "../assets/projects/math-patch.webp";
 import miTrails from "../assets/projects/mi-trails.webp";
 import pokemonScanner from "../assets/projects/pokemon-scanner.webp";
 import salesMap from "../assets/projects/sales-map.webp";
 import visibleApp from "../assets/projects/visible.webp";
-import wisconsinVintners from "../assets/projects/wisconsin-vintners.webp";
 
 export type ProjectLink = { label: string; href: string };
 
@@ -105,16 +105,15 @@ export const projects: Project[] = [
   },
   {
     id: "orange-cat-platforms",
-    title: "Orange Cat client platforms",
+    title: "Orange Cat reservation platforms",
     year: "2022–",
     tags: ["Next.js", "React", "AWS", "PostgreSQL"],
     summary:
-      "Founded Orange Cat Media and shipped fullstack booking systems on AWS generating $130K+ combined annual revenue for hospitality clients, plus sites for a winemakers' association and an assisted living community.",
+      "Founded Orange Cat Media and shipped fullstack booking systems on AWS generating $130K+ combined annual revenue for hospitality clients.",
     links: [
-      { label: "Wisconsin Vintners Association", href: "https://www.wihomewinemakers.com/" },
-      { label: "Pinecrest of Lake Geneva", href: "https://www.pinecrestoflakegeneva.com/" },
+      { label: "Bayview Motel", href: "https://bayview-motel.com/" },
     ],
-    image: { src: wisconsinVintners, alt: "Wisconsin Vintners Association membership site" },
+    image: { src: bayviewMotel, alt: "Bayview Motel home page with room booking" },
     kind: "work",
   },
   {
