@@ -13,6 +13,9 @@ export function Footer() {
           <a href={profile.github} target="_blank" rel="noreferrer">
             GitHub
           </a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
           <a href={`mailto:${profile.email}`}>Email</a>
           <a href="#top">Back to top</a>
         </div>

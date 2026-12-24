@@ -6,7 +6,7 @@ export type RoleStackItem = {
 export const profile = {
   name: "Kailee Hamre",
   shortName: "Kailee",
-  location: "Stevens Point, WI",
+  location: "Pittston, PA",
   tagline:
     "Senior fullstack engineer shipping production web and mobile platforms — with a lab-science origin story and an OMSCS research path.",
   specialty:
@@ -16,6 +16,8 @@ export const profile = {
   email: "kailee.hamre@gmail.com",
   github: "https://github.com/lee14k",
   githubUsername: "lee14k",
+  linkedin: "https://www.linkedin.com/in/kailee-h-7aba701a8/",
+  kaggle: "https://www.kaggle.com/lee14k",
   resumeHref: "/Kailee_Hamre_Resume.pdf",
   roles: [
     { label: "DEVELOPER", color: "pink" },
@@ -23,7 +25,7 @@ export const profile = {
     { label: "CAT PERSON", color: "orange" },
   ] as RoleStackItem[],
   stats: [
-    { value: "4+", label: "Years shipping" },
+    { value: "5+", label: "Years shipping" },
     { value: "OMSCS", label: "Georgia Tech" },
     { value: "MLS→SE", label: "Career pivot" },
     { value: "1", label: "Published paper" },

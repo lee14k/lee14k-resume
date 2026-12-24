@@ -16,24 +16,38 @@ export const pathEntries: PathEntry[] = [
   {
     id: "clever",
     kind: "role",
-    start: "2026",
+    start: "2026-03",
     end: "present",
     title: "Software Engineer II",
     org: "Clever Benefits",
     summary:
       "Co-lead full-stack consolidation of a multi-tenant web app for multiple insurance providers — React and TypeScript on PostgreSQL with Redis and BullMQ. Own large features end-to-end and partner directly with business stakeholders without dedicated PM.",
     badges: ["React", "TypeScript", "PostgreSQL", "Redis"],
+    href: "https://cleverbenefits.com/",
   },
   {
     id: "visible",
     kind: "role",
-    start: "2025",
+    start: "2025-07",
     end: "present",
     title: "Software Engineer",
     org: "VISIBLE",
     summary:
       "React Native (TypeScript) mobile app with Ruby on Rails backend serving 1500+ active users. Own the product roadmap through App Store and Play Store delivery — deep linking, spam prevention, real-time messaging, and more.",
     badges: ["React Native", "Rails", "Mobile"],
+    href: "https://www.visible.link/",
+  },
+  {
+    id: "mi-trails",
+    kind: "role",
+    start: "2026",
+    end: "present",
+    title: "Software Engineer (contract)",
+    org: "MI Trails",
+    summary:
+      "Building Michigan Trailhead, a trail map and navigation app with offline maps for everyone who rides, bikes, hikes, or skis Michigan's trails. Launching spring 2027.",
+    badges: ["Mobile", "Maps", "Offline"],
+    href: "https://www.michigantrailhead.com/",
   },
   {
     id: "gatech-ms",
@@ -43,32 +57,33 @@ export const pathEntries: PathEntry[] = [
     title: "M.S. Computer Science (in progress)",
     org: "Georgia Institute of Technology",
     summary:
-      "OMSCS track while continuing to ship production software. Research involvement with the Design Intelligence Lab (DI Lab) — computational design, AI, and learning technology.",
+      "OMSCS track while continuing to ship production software. Graduate research in the Design Intelligence Lab (DI Lab) on AI and learning technology.",
     badges: ["OMSCS", "DI Lab"],
     href: "https://dilab.gatech.edu/",
   },
   {
     id: "dilab",
     kind: "research",
-    start: "2026",
+    start: "2026-05",
     end: "present",
-    title: "Research involvement",
-    org: "Design Intelligence Lab, Georgia Tech",
+    title: "Graduate Research Assistant, Technical Lead",
+    org: "DI Lab, Georgia Tech",
     summary:
-      "Engaged with DI Lab work at the intersection of AI, cognitive science, and learning technology — the same lab behind projects like Jill Watson and AI-for-education research.",
-    badges: ["Research", "AI + learning"],
+      "Lead engineer on MCM-TMK, the metacognitive LLM agent behind Ivy, an AI teaching assistant for Georgia Tech students. Handle on-call debugging for Ivy's production platform on AWS.",
+    badges: ["Python", "LangChain", "FAISS", "Azure OpenAI", "AWS"],
     href: "https://dilab.gatech.edu/",
   },
   {
     id: "bluetread",
     kind: "role",
-    start: "2025",
-    end: "2026",
+    start: "2025-07",
+    end: "2026-03",
     title: "Software Engineer",
     org: "Bluetread",
     summary:
       "Full-stack scheduling platform for 12+ enterprise tenants (Angular, C#/.NET, MSSQL). Owned core filtering in a frontend rewrite (−20% latency) and a data sync redesign (−25% sync time, −30% client sync errors).",
     badges: ["Angular", ".NET", "MSSQL"],
+    href: "https://www.bluetread.com/",
   },
   {
     id: "sentry",
@@ -85,7 +100,7 @@ export const pathEntries: PathEntry[] = [
     id: "orange-cat",
     kind: "role",
     start: "2022-01",
-    end: "2024",
+    end: "present",
     title: "Founder & Software Engineer",
     org: "Orange Cat Media",
     summary:
@@ -103,6 +118,18 @@ export const pathEntries: PathEntry[] = [
       "Pack and binder scanning pipeline with OCR plus a learned visual matcher (embeddings / ONNX), training tooling, and Railway-deployed services — identifying cards from handheld photos.",
     badges: ["Python", "ML", "FastAPI"],
     href: "https://github.com/lee14k/pokemon-card-scanner",
+  },
+  {
+    id: "kaggle-ptcg",
+    kind: "project",
+    start: "2026-07",
+    end: "2026-08",
+    title: "Bronze Medal, Pokémon TCG AI Battle Challenge",
+    org: "Kaggle",
+    summary:
+      "Trained a transformer policy by behavior cloning, then scaled PPO self-play to a distributed cluster playing about 500K games a night, with a seeded evaluation gate deciding what shipped.",
+    badges: ["PyTorch", "Reinforcement learning"],
+    href: "https://www.kaggle.com/competitions/pokemon-tcg-ai-battle",
   },
   {
     id: "wgu",
@@ -133,5 +160,6 @@ export const pathEntries: PathEntry[] = [
     summary:
       "Published: The use of non-model Drosophila species to study natural variation in TOR pathway signaling (Steenwinkel, Hamre, Werner, 2022, PLOS ONE).",
     badges: ["Published research"],
+    href: "https://doi.org/10.1371/journal.pone.0270436",
   },
 ];

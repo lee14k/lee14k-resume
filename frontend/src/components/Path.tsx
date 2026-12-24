@@ -3,10 +3,17 @@ import { pathEntries } from "../content/path";
 import styles from "./Path.module.css";
 import { Sticker } from "./Sticker";
 
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "2026-03" reads as "Mar 2026", "present" as "now". */
+function formatDate(value: string) {
+  if (value === "present") return "now";
+  const [year, month] = value.split("-");
+  return month ? `${months[Number(month) - 1]} ${year}` : year;
+}
+
 function formatRange(start: string, end?: string) {
-  const pretty = (value: string) =>
-    value === "present" ? "now" : value.length === 7 ? value : value;
-  return end ? `${pretty(start)}–${pretty(end)}` : pretty(start);
+  return end ? `${formatDate(start)} – ${formatDate(end)}` : formatDate(start);
 }
 
 export function Path() {

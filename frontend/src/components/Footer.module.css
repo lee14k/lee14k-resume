@@ -47,6 +47,7 @@
 @media (max-width: 720px) {
   .inner {
     flex-direction: column;
-    align-items: start;
+    align-items: center;
+    text-align: center;
   }
 }

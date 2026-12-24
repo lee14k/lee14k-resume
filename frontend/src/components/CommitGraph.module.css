@@ -219,6 +219,14 @@
     display: block;
   }
 
+  .panelLabel,
+  .scrollHint,
+  .yearHint,
+  .footnote,
+  .status {
+    text-align: center;
+  }
+
   .yearRow {
     grid-template-columns: 1fr;
     gap: 0.45rem;
@@ -244,6 +252,7 @@
   .meta div {
     min-width: 0;
     flex: 1 1 40%;
+    text-align: center;
   }
 }
 

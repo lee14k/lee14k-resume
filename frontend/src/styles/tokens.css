@@ -242,6 +242,13 @@ textarea {
     width: min(100% - 1.5rem, var(--max));
   }
 
+  .section__eyebrow,
+  .section__title,
+  .section__lede {
+    text-align: center;
+    margin-inline: auto;
+  }
+
   .section__title {
     max-width: none;
   }

@@ -1,15 +1,39 @@
+import mathPatch from "../assets/projects/math-patch.webp";
+import miTrails from "../assets/projects/mi-trails.webp";
+import pokemonScanner from "../assets/projects/pokemon-scanner.webp";
+import salesMap from "../assets/projects/sales-map.webp";
+import visibleApp from "../assets/projects/visible.webp";
+import wisconsinVintners from "../assets/projects/wisconsin-vintners.webp";
+
+export type ProjectLink = { label: string; href: string };
+
 export type Project = {
   id: string;
   title: string;
   year?: string;
   tags: string[];
   summary: string;
-  href?: string;
+  /** The first link is also used for the title and screenshot. */
+  links?: ProjectLink[];
+  /** Screenshots are 1200×750. */
+  image?: { src: string; alt: string };
   featured?: boolean;
   kind: "work" | "side";
 };
 
 export const projects: Project[] = [
+  {
+    id: "mi-trails",
+    title: "MI Trails: Michigan Trailhead",
+    year: "2026–",
+    tags: ["Mobile", "Maps", "Offline"],
+    summary:
+      "An all-in-one trail map and navigation app with offline maps, for riding, biking, hiking, and skiing across Michigan. Launching spring 2027.",
+    links: [{ label: "michigantrailhead.com", href: "https://www.michigantrailhead.com/" }],
+    image: { src: miTrails, alt: "Michigan Trailhead home page: Michigan Trails. One App." },
+    featured: true,
+    kind: "work",
+  },
   {
     id: "pokemon-scanner",
     title: "Pokémon card scanner",
@@ -17,7 +41,11 @@ export const projects: Project[] = [
     tags: ["Python", "ML", "FastAPI", "ONNX"],
     summary:
       "Side project: pack and binder scans with OCR plus a trained strip-embedding matcher. Training pipeline, Railway services, and deploy gates for real-world handheld photos.",
-    href: "https://github.com/lee14k/pokemon-card-scanner",
+    links: [
+      { label: "Live app", href: "https://pokemon-card-scanner-production.up.railway.app/" },
+      { label: "Code", href: "https://github.com/lee14k/pokemon-card-scanner" },
+    ],
+    image: { src: pokemonScanner, alt: "Pack Scanner home page: scan a whole pack in one shot" },
     featured: true,
     kind: "side",
   },
@@ -28,6 +56,7 @@ export const projects: Project[] = [
     tags: ["React", "TypeScript", "PostgreSQL", "Redis"],
     summary:
       "Multi-tenant insurance portal consolidation — co-lead architecture and delivery with Redis/BullMQ job processing and stakeholder-driven scoping.",
+    links: [{ label: "cleverbenefits.com", href: "https://cleverbenefits.com/" }],
     featured: true,
     kind: "work",
   },
@@ -38,6 +67,11 @@ export const projects: Project[] = [
     tags: ["React Native", "Rails", "Mobile"],
     summary:
       "Consumer mobile app for 1500+ users — roadmap ownership through store releases, including messaging, deep links, and spam prevention.",
+    links: [
+      { label: "App Store", href: "https://apps.apple.com/us/app/visible-the-parent-network/id6569217150" },
+      { label: "visible.link", href: "https://www.visible.link/" },
+    ],
+    image: { src: visibleApp, alt: "VISIBLE on iPhone: home feed, a parent profile, and organization search" },
     featured: true,
     kind: "work",
   },
@@ -48,6 +82,7 @@ export const projects: Project[] = [
     tags: ["Angular", ".NET", "MSSQL"],
     summary:
       "Enterprise scheduling for 12+ tenants. Frontend rewrite filtering (−20% latency) and cross-tenant sync redesign (−25% time, −30% sync errors).",
+    links: [{ label: "bluetread.com", href: "https://www.bluetread.com/" }],
     kind: "work",
   },
   {
@@ -70,11 +105,57 @@ export const projects: Project[] = [
   },
   {
     id: "orange-cat-platforms",
-    title: "Orange Cat reservation platforms",
-    year: "2022–24",
+    title: "Orange Cat client platforms",
+    year: "2022–",
     tags: ["Next.js", "React", "AWS", "PostgreSQL"],
     summary:
-      "Founded Orange Cat Media and shipped fullstack booking systems on AWS generating $130K+ combined annual revenue for hospitality clients.",
+      "Founded Orange Cat Media and shipped fullstack booking systems on AWS generating $130K+ combined annual revenue for hospitality clients, plus sites for a winemakers' association and an assisted living community.",
+    links: [
+      { label: "Wisconsin Vintners Association", href: "https://www.wihomewinemakers.com/" },
+      { label: "Pinecrest of Lake Geneva", href: "https://www.pinecrestoflakegeneva.com/" },
+    ],
+    image: { src: wisconsinVintners, alt: "Wisconsin Vintners Association membership site" },
     kind: "work",
+  },
+  {
+    id: "sales-map",
+    title: "Sales coverage map",
+    year: "2026",
+    tags: ["Maps", "Data", "Demo data"],
+    summary:
+      "Interactive map of sales coverage across Minnesota and the Dakotas, with county shading, filters, and a ranked list of towns nobody has contacted. The public demo uses synthetic data.",
+    links: [
+      { label: "Live demo", href: "https://lee14k.github.io/sales-coverage-map/" },
+      { label: "Code", href: "https://github.com/lee14k/sales-coverage-map" },
+    ],
+    image: { src: salesMap, alt: "Sales coverage map with shaded counties, account markers, and a list of coverage gaps" },
+    kind: "side",
+  },
+  {
+    id: "math-patch",
+    title: "Math Patch",
+    year: "2026",
+    tags: ["React", "TypeScript"],
+    summary:
+      "Tablet-friendly practice game for third-grade math properties, with hints, five-problem rounds, and times-table flashcards.",
+    links: [
+      { label: "Play it", href: "https://math-patch-production.up.railway.app/" },
+      { label: "Code", href: "https://github.com/lee14k/math-patch" },
+    ],
+    image: { src: mathPatch, alt: "Math Patch home screen with six math skills to practice" },
+    kind: "side",
+  },
+  {
+    id: "chinese-helper",
+    title: "Chinese Helper",
+    year: "2026",
+    tags: ["TypeScript", "Mobile web"],
+    summary:
+      "Phone web app for learning to read and write Chinese, with real, openly licensed sentences and stories matched to the characters you already know.",
+    links: [
+      { label: "Live app", href: "https://lee14k.github.io/chinese-helper/" },
+      { label: "Code", href: "https://github.com/lee14k/chinese-helper" },
+    ],
+    kind: "side",
   },
 ];

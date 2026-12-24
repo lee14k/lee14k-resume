@@ -101,6 +101,12 @@ export function Contact() {
             <a className="btn btn--ghost" href={profile.github} target="_blank" rel="noreferrer">
               GitHub ↗
             </a>
+            <a className="btn btn--ghost" href={profile.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn ↗
+            </a>
+            <a className="btn btn--ghost" href={profile.kaggle} target="_blank" rel="noreferrer">
+              Kaggle ↗
+            </a>
           </aside>
         </div>
       </div>

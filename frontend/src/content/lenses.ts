@@ -22,6 +22,6 @@ export const lenses: Lens[] = [
     id: "research",
     number: "03",
     title: "The research path",
-    body: "Medical laboratory science first, then software engineering, now an MS in Computer Science at Georgia Tech with involvement in the Design Intelligence Lab — measuring twice, shipping once, explaining the why.",
+    body: "Medical laboratory science first, then software engineering, now an MS in Computer Science at Georgia Tech, where I lead engineering on an LLM agent in the Design Intelligence Lab — measuring twice, shipping once, explaining the why.",
   },
 ];

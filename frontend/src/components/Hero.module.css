@@ -156,6 +156,16 @@
 @media (max-width: 860px) {
   .grid {
     grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .ink {
+    transform-origin: 50% 60%;
+  }
+
+  .specialty,
+  .tagline {
+    margin-inline: auto;
   }
 
   .stats {
@@ -165,7 +175,6 @@
 
   .visual {
     order: -1;
-    justify-items: start;
   }
 
   .sticker {
@@ -173,6 +182,7 @@
   }
 
   .actions {
+    justify-content: center;
     margin-bottom: 2rem;
   }
 }

@@ -23,10 +23,10 @@ export function Projects() {
         <div className={styles.header}>
           <div>
             <p className="section__eyebrow">Projects · selected</p>
-            <h2 className="section__title">Portals, packs, and production systems.</h2>
+            <h2 className="section__title">Trails, portals, and production systems.</h2>
             <p className="section__lede">
-              Multi-tenant insurance, mobile products, enterprise scheduling, and a Pokémon scanning
-              side quest.
+              Trail maps, multi-tenant insurance, mobile products, enterprise scheduling, and a Pokémon
+              scanning side quest.
             </p>
           </div>
           <Sticker
@@ -56,15 +56,19 @@ export function Projects() {
 
         <div className={styles.list}>
           {visible.map((project) => (
-            <article key={project.id} id={`project-${project.id}`} className={styles.item}>
+            <article
+              key={project.id}
+              id={`project-${project.id}`}
+              className={project.image ? `${styles.item} ${styles.withShot}` : styles.item}
+            >
               <div className={styles.meta}>
                 {project.year ? <span>{project.year}</span> : null}
                 {project.featured ? <span className={styles.featured}>Featured</span> : null}
               </div>
               <div className={styles.body}>
                 <h3>
-                  {project.href ? (
-                    <a href={project.href} target="_blank" rel="noreferrer">
+                  {project.links ? (
+                    <a href={project.links[0].href} target="_blank" rel="noreferrer">
                       {project.title} ↗
                     </a>
                   ) : (
@@ -79,7 +83,27 @@ export function Projects() {
                     </span>
                   ))}
                 </div>
+                {project.links ? (
+                  <div className={styles.links}>
+                    {project.links.map((link) => (
+                      <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+                        {link.label} ↗
+                      </a>
+                    ))}
+                  </div>
+                ) : null}
               </div>
+              {project.image && project.links ? (
+                <a
+                  className={styles.shot}
+                  href={project.links[0].href}
+                  target="_blank"
+                  rel="noreferrer"
+                  tabIndex={-1}
+                >
+                  <img src={project.image.src} alt={project.image.alt} width={1200} height={750} loading="lazy" />
+                </a>
+              ) : null}
             </article>
           ))}
         </div>

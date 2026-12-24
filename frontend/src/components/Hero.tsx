@@ -53,6 +53,9 @@ export function Hero() {
             <a className="btn btn--ghost" href={profile.github} target="_blank" rel="noreferrer">
               GitHub ↗
             </a>
+            <a className="btn btn--ghost" href={profile.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn ↗
+            </a>
           </div>
           <dl className={styles.stats}>
             {profile.stats.map((stat) => (

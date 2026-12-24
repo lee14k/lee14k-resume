@@ -117,3 +117,24 @@
     margin: 0;
   }
 }
+
+@media (max-width: 720px) {
+  .form {
+    margin-inline: auto;
+    justify-items: center;
+  }
+
+  .form label {
+    width: 100%;
+  }
+
+  .aside {
+    justify-content: center;
+  }
+
+  .note,
+  .success,
+  .aside {
+    text-align: center;
+  }
+}
