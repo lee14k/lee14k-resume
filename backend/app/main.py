@@ -84,7 +84,11 @@ if STATIC_DIR.exists():
 
     @app.get("/{full_path:path}")
     async def spa(full_path: str) -> FileResponse:
-        candidate = STATIC_DIR / full_path
-        if full_path and candidate.is_file():
-            return FileResponse(candidate)
-        return FileResponse(STATIC_DIR / "index.html")
+        # Browsers must check for a newer version on each visit; files in /assets have hashed names.
+        headers = {"Cache-Control": "no-cache"}
+        root = STATIC_DIR.resolve()
+        candidate = (root / full_path).resolve()
+        # The path comes from the visitor, so never serve anything outside the built site.
+        if candidate.is_relative_to(root) and candidate.is_file():
+            return FileResponse(candidate, headers=headers)
+        return FileResponse(root / "index.html", headers=headers)
