@@ -20,6 +20,9 @@ type YearBoard = {
   daysWithPush: number;
 };
 
+/** Years with fewer contributions than this are left out, including a new year that has just started. */
+const MIN_YEAR_TOTAL = 100;
+
 function levelForCount(count: number): number {
   if (count <= 0) return 0;
   if (count < 3) return 1;
@@ -84,6 +87,12 @@ function buildYearBoards(days: ContributionDay[]): YearBoard[] {
         daysWithPush: sequential.filter((d) => d.count > 0).length,
       };
     });
+}
+
+function busyBoards(days: ContributionDay[]): YearBoard[] {
+  const boards = buildYearBoards(days);
+  const busy = boards.filter((board) => board.total >= MIN_YEAR_TOTAL);
+  return busy.length ? busy : boards;
 }
 
 function WeekGrid({
@@ -159,8 +168,16 @@ export function CommitGraph() {
     };
   }, []);
 
-  const weeks = useMemo(() => (data ? buildWeeks(data.days) : []), [data]);
-  const yearBoards = useMemo(() => (data ? buildYearBoards(data.days) : []), [data]);
+  const yearBoards = useMemo(() => (data ? busyBoards(data.days) : []), [data]);
+  const firstYear = yearBoards.at(-1)?.year;
+  // The long calendar has no gaps: it runs from the first busy year to today.
+  const days = useMemo(
+    () => (data && firstYear ? data.days.filter((d) => d.date >= `${firstYear}-01-01`) : []),
+    [data, firstYear],
+  );
+  const weeks = useMemo(() => buildWeeks(days), [days]);
+  const total = days.reduce((sum, d) => sum + d.count, 0);
+  const daysWithPush = days.filter((d) => d.count > 0).length;
 
   useEffect(() => {
     const node = calendarRef.current;
@@ -184,11 +201,11 @@ export function CommitGraph() {
 
         <div className={styles.meta}>
           <div>
-            <strong>{loading ? "—" : (data?.total.toLocaleString() ?? "—")}</strong>
-            <span>contributions</span>
+            <strong>{data ? total.toLocaleString() : "—"}</strong>
+            <span>contributions{firstYear ? ` since ${firstYear}` : ""}</span>
           </div>
           <div>
-            <strong>{loading ? "—" : (data?.daysWithPush.toLocaleString() ?? "—")}</strong>
+            <strong>{data ? daysWithPush.toLocaleString() : "—"}</strong>
             <span>days with a push</span>
           </div>
         </div>
@@ -203,7 +220,7 @@ export function CommitGraph() {
           )}
           {!loading && !error && data && (
             <>
-              <p className={styles.panelLabel}>All years</p>
+              <p className={styles.panelLabel}>{firstYear ? `${firstYear} to today` : "All years"}</p>
               <p className={styles.scrollHint}>Swipe to explore · starts on the latest weeks</p>
               <div className={styles.scroll} ref={calendarRef}>
                 <div
@@ -234,7 +251,7 @@ export function CommitGraph() {
               <div className={styles.yearBlock}>
                 <p className={styles.panelLabel}>Year by year</p>
                 <p className={styles.yearHint}>
-                  Same GitHub grid as above — one calendar per year, newest first.
+                  Same GitHub grid as above — one calendar per active year, newest first.
                 </p>
                 <ul className={styles.yearList}>
                   {yearBoards.map((board) => (
