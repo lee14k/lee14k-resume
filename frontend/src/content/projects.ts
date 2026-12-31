@@ -127,7 +127,7 @@ export const projects: Project[] = [
   },
   {
     id: "orange-cat-platforms",
-    title: "Orange Cat reservation platforms",
+    title: "Orange Cat Media: Bayview Motel",
     year: "2022–",
     tags: ["Next.js", "React", "AWS", "PostgreSQL"],
     summary:
@@ -136,6 +136,7 @@ export const projects: Project[] = [
       { label: "Bayview Motel", href: "https://bayview-motel.com/" },
     ],
     image: { src: bayviewMotel, alt: "Bayview Motel home page with room booking" },
+    featured: "orange",
     kind: "work",
   },
   {
