@@ -44,7 +44,7 @@ export function Path() {
         </div>
         <ol className={styles.list}>
           {pathEntries.map((entry, i) => (
-            <li key={entry.id}>
+            <li key={entry.id} data-cat="tilt">
               <details className={styles.item} open={i === 0}>
                 <summary className={styles.row}>
                   <time>{formatRange(entry.start, entry.end)}</time>

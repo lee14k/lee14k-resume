@@ -97,9 +97,36 @@
   animation: reach 1.9s ease-in-out both;
 }
 
-.leap {
-  transform-origin: 450px 300px;
-  animation: bound 0.42s ease-in-out infinite;
+/* One drawing at a time. The original animation holds each for 130ms. */
+.chase {
+  --beat: 130ms;
+}
+
+.run {
+  --beat: 75ms;
+}
+
+.frame {
+  visibility: hidden;
+  animation: frame calc(var(--beat) * 7) step-end infinite;
+  animation-delay: calc(var(--beat) * (var(--i) - 7));
+}
+
+.yarn {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px rgba(26, 31, 22, 0.18));
+}
+
+@keyframes frame {
+  0% {
+    visibility: visible;
+  }
+  14.2857%,
+  100% {
+    visibility: hidden;
+  }
 }
 
 @keyframes sway {
@@ -134,16 +161,6 @@
   94%,
   96% {
     transform: scaleY(0.1);
-  }
-}
-
-@keyframes bound {
-  0%,
-  100% {
-    transform: translateY(40px) rotate(-7deg);
-  }
-  50% {
-    transform: translateY(-40px) rotate(7deg);
   }
 }
 

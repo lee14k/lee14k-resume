@@ -23,7 +23,7 @@ export function Lenses() {
         </div>
         <ol className={styles.list}>
           {lenses.map((lens) => (
-            <li key={lens.id} className={styles.item}>
+            <li key={lens.id} className={styles.item} data-cat="tilt">
               <span className={styles.number}>{lens.number}</span>
               <h3>{lens.title}</h3>
               <p>{lens.body}</p>
