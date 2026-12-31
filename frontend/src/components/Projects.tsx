@@ -93,6 +93,11 @@ export function Projects() {
                   </div>
                 ) : null}
               </div>
+              {project.image && !project.links ? (
+                <div className={styles.shot}>
+                  <img src={project.image.src} alt={project.image.alt} width={1200} height={750} loading="lazy" />
+                </div>
+              ) : null}
               {project.image && project.links ? (
                 <a
                   className={styles.shot}

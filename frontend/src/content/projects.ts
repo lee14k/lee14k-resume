@@ -1,4 +1,5 @@
 import bayviewMotel from "../assets/projects/bayview-motel.webp";
+import kidsGames from "../assets/projects/kids-games.webp";
 import loopmaker from "../assets/projects/loopmaker.webp";
 import mathPatch from "../assets/projects/math-patch.webp";
 import miTrails from "../assets/projects/mi-trails.webp";
@@ -147,6 +148,19 @@ export const projects: Project[] = [
       { label: "Code", href: "https://github.com/lee14k/sales-coverage-map" },
     ],
     image: { src: salesMap, alt: "Sales coverage map with shaded counties, account markers, and a list of coverage gaps" },
+    kind: "side",
+  },
+  {
+    id: "kids-games",
+    title: "Play time: games for kids",
+    year: "2026",
+    tags: ["JavaScript", "Three.js", "Tablet"],
+    summary:
+      "34 tablet games for young children, from cooking, car washing, and coloring to tracing letters and reading sight words. Some are 2D and some are 3D, in styles that range from pixel art to stained glass. Public version on the way.",
+    image: {
+      src: kidsGames,
+      alt: "Six of the games: a cartoon car wash, stained-glass bees, a neon café, a felt lava hop, a porcelain jewelry shop, and pixel-art moon kittens",
+    },
     kind: "side",
   },
   {

@@ -70,7 +70,7 @@
   transition: transform 160ms ease;
 }
 
-.shot:hover {
+a.shot:hover {
   transform: translateY(-3px);
 }
 
