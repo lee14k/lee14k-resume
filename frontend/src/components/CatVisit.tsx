@@ -2,17 +2,18 @@ import { useEffect, useRef, useState } from "react";
 import { Cat, CatPeek, Yarn } from "./Cat";
 import type { CatPose } from "./Cat";
 import { findLedge, findTargets, inTheWay, nudge, shove, tilt, tremble } from "./catTricks";
-import type { Target, Undo } from "./catTricks";
+import type { Point, Target, Undo } from "./catTricks";
 import styles from "./CatVisit.module.css";
 
 /**
  * Quiet time before the cat shows up. Add ?cat to the address to see it after
- * 2 seconds, or ?cat=swat, ?cat=chase or ?cat=purr to pick what it does.
+ * 2 seconds, or ?cat=swat, ?cat=cursor, ?cat=chase or
+ * ?cat=purr to pick what it does.
  */
 const IDLE_MS = 25_000;
 const DEMO_IDLE_MS = 2_000;
 
-const ACTIVITY = ["pointerdown", "keydown", "wheel", "touchstart", "scroll"] as const;
+const ACTIVITY = ["pointerdown", "keydown", "wheel", "touchstart"] as const;
 /** Pixels per second. */
 const WALK_SPEED = 120;
 const RUN_SPEED = 1000;
@@ -22,8 +23,10 @@ const MOVE_THRESHOLD_PX = 6;
 /** Yarn first, then the cat this many cat-lengths behind, as in the original animation. */
 const YARN_LEAD = 0.75;
 
-const TRICKS = ["swat", "chase", "purr"] as const;
+const TRICKS = ["swat", "cursor", "chase", "purr"] as const;
 type Trick = (typeof TRICKS)[number];
+/** Where the outstretched paw is in the swat pose, as a share of the cat's width. */
+const PAW = { x: 0.9, y: 0.35 };
 type Pose = CatPose | "peek" | "purr";
 
 /**
@@ -53,6 +56,8 @@ export function CatVisit() {
     let leaving = false;
     let lastX = -1;
     let lastY = -1;
+    /** The resting mouse cursor. Null on touch screens and when it has left the window. */
+    let cursor: Point | null = null;
 
     function wait(ms: number, signal: AbortSignal) {
       return new Promise<void>((resolve, reject) => {
@@ -91,10 +96,11 @@ export function CatVisit() {
       return () => clearInterval(timer);
     }
 
-    function chooseTrick(): Trick {
-      const asked = TRICKS.find((trick) => trick === demo);
+    function chooseTrick(cursorInReach: boolean): Trick {
+      const possible = TRICKS.filter((trick) => trick !== "cursor" || cursorInReach);
+      const asked = possible.find((trick) => trick === demo);
       if (asked) return asked;
-      const fresh = TRICKS.filter((trick) => trick !== lastTrick);
+      const fresh = possible.filter((trick) => trick !== lastTrick);
       return fresh[Math.floor(Math.random() * fresh.length)];
     }
 
@@ -122,6 +128,31 @@ export function CatVisit() {
       await wait(6000, signal);
       setPose("walk");
       await travel(stopX, innerWidth + 10, y, WALK_SPEED, signal);
+    }
+
+    /** Comes in from the nearer side, sits down by the cursor and bats at it. */
+    async function swatCursor({ x }: Point, y: number, signal: AbortSignal) {
+      const width = boxRef.current!.offsetWidth;
+      const reach = width * PAW.x;
+      const fromLeft = x > reach && (x < innerWidth / 2 || x + reach > innerWidth);
+      const start = fromLeft ? -width : innerWidth + 10;
+      const stop = fromLeft ? x - reach : x - width + reach;
+
+      setFlip(!fromLeft);
+      setPose("walk");
+      await travel(start, stop, y, WALK_SPEED, signal);
+      setPose("sit");
+      await wait(1300, signal);
+      for (const rest of [1500, 700, 2600]) {
+        setPose("swat");
+        await wait(1900, signal);
+        setPose("sit");
+        await wait(rest, signal);
+      }
+      // It never moved. Boring.
+      setFlip(fromLeft);
+      setPose("walk");
+      await travel(stop, start, y, WALK_SPEED, signal);
     }
 
     /** Crosses the screen after the yarn, clipping things on the way, then back again. */
@@ -208,7 +239,8 @@ export function CatVisit() {
       const navBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
       const targets = findTargets(look(), navBottom);
       const target = targets.at(0);
-      const trick = chooseTrick();
+      const pawLine = cursor ? cursor.y - width * PAW.y : 0;
+      const trick = chooseTrick(cursor !== null && pawLine > navBottom && pawLine + height < innerHeight);
       lastTrick = trick;
 
       let stopX = innerWidth * 0.45;
@@ -222,13 +254,16 @@ export function CatVisit() {
         stopX = beside ? rect.left - width * 0.9 : rect.left + rect.width * 0.1;
         floor = beside || trick === "chase" ? rect.bottom : rect.top + 8;
       }
-      const y = Math.min(Math.max(floor, navBottom + height + 8), innerHeight - 4) - height;
+      let y = Math.min(Math.max(floor, navBottom + height + 8), innerHeight - 4) - height;
+      if (trick === "cursor") y = pawLine;
 
       try {
         if (trick === "purr") {
           await purr(navBottom, signal);
         } else if (trick === "chase") {
           await chase(targets, y, signal);
+        } else if (trick === "cursor" && cursor) {
+          await swatCursor(cursor, y, signal);
         } else if (target?.kind === "graph") {
           setFlip(false);
           setPose("walk");
@@ -274,7 +309,12 @@ export function CatVisit() {
       schedule();
     }
 
+    function onLeave() {
+      cursor = null;
+    }
+
     function onMove(event: PointerEvent) {
+      if (event.pointerType === "mouse") cursor = { x: event.clientX, y: event.clientY };
       if (lastX >= 0 && Math.hypot(event.clientX - lastX, event.clientY - lastY) < MOVE_THRESHOLD_PX) return;
       lastX = event.clientX;
       lastY = event.clientY;
@@ -283,14 +323,19 @@ export function CatVisit() {
 
     const options = { passive: true, capture: true };
     ACTIVITY.forEach((name) => window.addEventListener(name, wake, options));
+    // Page scrolls only. The commit graph scrolls itself to today when its data loads.
+    document.addEventListener("scroll", wake, { passive: true });
     window.addEventListener("pointermove", onMove, options);
     document.addEventListener("visibilitychange", wake);
+    document.documentElement.addEventListener("mouseleave", onLeave);
     schedule();
 
     return () => {
       ACTIVITY.forEach((name) => window.removeEventListener(name, wake, options));
+      document.removeEventListener("scroll", wake);
       window.removeEventListener("pointermove", onMove, options);
       document.removeEventListener("visibilitychange", wake);
+      document.documentElement.removeEventListener("mouseleave", onLeave);
       wake();
       clearTimeout(idleTimer);
     };
