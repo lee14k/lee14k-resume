@@ -213,7 +213,7 @@ textarea {
 }
 
 .fade-up {
-  animation: fade-up 0.75s ease both;
+  animation: fade-up 0.75s ease backwards;
 }
 
 .fade-up-delay-1 {

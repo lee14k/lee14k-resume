@@ -9,6 +9,8 @@ import visibleApp from "../assets/projects/visible.webp";
 
 export type ProjectLink = { label: string; href: string };
 
+export type Ink = "pink" | "teal" | "orange" | "lime";
+
 export type Project = {
   id: string;
   title: string;
@@ -19,7 +21,8 @@ export type Project = {
   links?: ProjectLink[];
   /** Screenshots are 1200×750. */
   image?: { src: string; alt: string };
-  featured?: boolean;
+  /** Shown as a large print panel in this ink. Panels need a screenshot. */
+  featured?: Ink;
   kind: "work" | "side";
 };
 
@@ -39,7 +42,7 @@ export const projects: Project[] = [
       src: loopmaker,
       alt: "Loopmaker start page: a nine-stop driving loop on a map, with the finished Hiawatha Forest Loop poster beside it",
     },
-    featured: true,
+    featured: "orange",
     kind: "side",
   },
   {
@@ -51,7 +54,7 @@ export const projects: Project[] = [
       "An all-in-one trail map and navigation app with offline maps, for riding, biking, hiking, and skiing across Michigan. Launching spring 2027.",
     links: [{ label: "michigantrailhead.com", href: "https://www.michigantrailhead.com/" }],
     image: { src: miTrails, alt: "Michigan Trailhead home page: Michigan Trails. One App." },
-    featured: true,
+    featured: "lime",
     kind: "work",
   },
   {
@@ -66,7 +69,7 @@ export const projects: Project[] = [
       { label: "Code", href: "https://github.com/lee14k/pokemon-card-scanner" },
     ],
     image: { src: pokemonScanner, alt: "Pack Scanner home page: scan a whole pack in one shot" },
-    featured: true,
+    featured: "pink",
     kind: "side",
   },
   {
@@ -77,7 +80,6 @@ export const projects: Project[] = [
     summary:
       "Multi-tenant insurance portal consolidation — co-lead architecture and delivery with Redis/BullMQ job processing and stakeholder-driven scoping.",
     links: [{ label: "cleverbenefits.com", href: "https://cleverbenefits.com/" }],
-    featured: true,
     kind: "work",
   },
   {
@@ -92,7 +94,7 @@ export const projects: Project[] = [
       { label: "visible.link", href: "https://www.visible.link/" },
     ],
     image: { src: visibleApp, alt: "VISIBLE on iPhone: home feed, a parent profile, and organization search" },
-    featured: true,
+    featured: "teal",
     kind: "work",
   },
   {

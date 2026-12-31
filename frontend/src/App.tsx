@@ -17,11 +17,11 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <Lenses />
-        <CommitGraph />
-        <Path />
         <Marquee text="WORK · PROJECTS · WORK · PROJECTS" tone="pinkLime" />
         <Projects />
+        <Lenses />
+        <Path />
+        <CommitGraph />
         <Marquee text="CONTACT KAILEE · CONTACT KAILEE" tone="orangeTeal" />
         <Contact />
       </main>

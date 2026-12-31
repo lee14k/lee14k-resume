@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- Source for public/link-preview.jpg. Open at 1200 x 630 and screenshot it to regenerate. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Link preview</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Fredoka:wght@600;700&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        position: relative;
+        background: #f8faf4;
+        font-family: "Fredoka", sans-serif;
+        color: #1a1f16;
+      }
+      .dots {
+        position: absolute;
+        inset: 0 0 0 48%;
+        background: radial-gradient(circle, #9fd63a 34%, transparent 39%) 0 0 / 16px 16px;
+        mask: linear-gradient(to right, transparent, #000 80%);
+      }
+      .text { position: absolute; left: 72px; top: 76px; }
+      .name { font-size: 46px; font-weight: 600; margin: 0 0 26px; }
+      .role {
+        position: relative;
+        isolation: isolate;
+        width: max-content;
+        font-size: 122px;
+        font-weight: 700;
+        line-height: 0.95;
+        letter-spacing: -0.02em;
+        color: var(--a);
+      }
+      .role::after {
+        content: attr(data-text);
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        color: transparent;
+        background: radial-gradient(circle, var(--b) 40%, transparent 45%) 0 0 / 0.085em 0.085em;
+        background-clip: text;
+        transform: translate(0.075em, 0.07em);
+      }
+      .site { font: 500 32px "DM Sans", sans-serif; margin: 38px 0 0; }
+      img { position: absolute; right: 56px; top: 48px; height: 540px; transform: rotate(-3deg); }
+    </style>
+  </head>
+  <body>
+    <div class="dots"></div>
+    <div class="text">
+      <p class="name">Kailee Hamre</p>
+      <div class="role" data-text="DEVELOPER" style="--a: #ff4fa3; --b: #2ec4b6">DEVELOPER</div>
+      <div class="role" data-text="DESIGNER" style="--a: #2ec4b6; --b: #ff7a1a">DESIGNER</div>
+      <div class="role" data-text="CAT PERSON" style="--a: #ff7a1a; --b: #ff4fa3">CAT PERSON</div>
+      <p class="site">lee14k.com</p>
+    </div>
+    <img src="../src/assets/stickers/kailee-thumbs-diecut.webp" alt="" />
+  </body>
+</html>

@@ -49,7 +49,8 @@
 .ink {
   display: inline-block;
   transform-origin: 0 60%;
-  animation: ink-down 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  /* backwards, not both: once finished, the word no longer depends on the animation to show. */
+  animation: ink-down 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
   animation-delay: calc(var(--n) * 130ms + 120ms);
 }
 
@@ -67,7 +68,7 @@
     background-clip: text;
     transform: translate(0.075em, 0.07em);
     pointer-events: none;
-    animation: register 0.95s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+    animation: register 0.95s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
     animation-delay: calc(var(--n) * 130ms + 250ms);
   }
 }

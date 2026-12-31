@@ -16,6 +16,11 @@ function formatRange(start: string, end?: string) {
   return end ? `${formatDate(start)} – ${formatDate(end)}` : formatDate(start);
 }
 
+/** "https://www.visible.link/" reads as "visible.link". */
+function linkLabel(href: string) {
+  return new URL(href).hostname.replace(/^www\./, "");
+}
+
 export function Path() {
   return (
     <section className={`section ${styles.section}`} id="path">
@@ -25,7 +30,7 @@ export function Path() {
             <p className="section__eyebrow">Path</p>
             <h2 className="section__title">Roles, schools, and turning points.</h2>
             <p className="section__lede">
-              A flexible timeline — employment, education, and pivots as first-class entries.
+              From the lab bench to production software. Open any line for the details.
             </p>
           </div>
           <Sticker
@@ -38,36 +43,37 @@ export function Path() {
           />
         </div>
         <ol className={styles.list}>
-          {pathEntries.map((entry) => (
-            <li key={entry.id} className={styles.item}>
-              <div className={styles.meta}>
-                <time>{formatRange(entry.start, entry.end)}</time>
-                <span className={styles.kind} data-kind={entry.kind}>
-                  {entry.kind}
-                </span>
-              </div>
-              <div>
-                <h3>
+          {pathEntries.map((entry, i) => (
+            <li key={entry.id}>
+              <details className={styles.item} open={i === 0}>
+                <summary className={styles.row}>
+                  <time>{formatRange(entry.start, entry.end)}</time>
+                  <h3>
+                    {entry.title}
+                    {entry.org ? <span className={styles.org}> · {entry.org}</span> : null}
+                  </h3>
+                  <span className={styles.kind} data-kind={entry.kind}>
+                    {entry.kind}
+                  </span>
+                </summary>
+                <div className={styles.more}>
+                  <p>{entry.summary}</p>
+                  {entry.badges?.length ? (
+                    <div className={styles.badges}>
+                      {entry.badges.map((badge) => (
+                        <span className="badge" key={badge}>
+                          {badge}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
                   {entry.href ? (
-                    <a href={entry.href} target="_blank" rel="noreferrer">
-                      {entry.title}
+                    <a className={styles.link} href={entry.href} target="_blank" rel="noreferrer">
+                      {linkLabel(entry.href)} ↗
                     </a>
-                  ) : (
-                    entry.title
-                  )}
-                  {entry.org ? <span className={styles.org}> · {entry.org}</span> : null}
-                </h3>
-                <p>{entry.summary}</p>
-                {entry.badges?.length ? (
-                  <div className={styles.badges}>
-                    {entry.badges.map((badge) => (
-                      <span className="badge" key={badge}>
-                        {badge}
-                      </span>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
+                  ) : null}
+                </div>
+              </details>
             </li>
           ))}
         </ol>

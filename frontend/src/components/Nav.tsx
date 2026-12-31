@@ -2,9 +2,9 @@ import { profile } from "../content/profile";
 import styles from "./Nav.module.css";
 
 const links = [
+  { href: "#work", label: "Work" },
   { href: "#about", label: "About" },
   { href: "#path", label: "Path" },
-  { href: "#work", label: "Work" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -12,9 +12,10 @@ export function Nav() {
   return (
     <header className={styles.nav}>
       <div className={`wrap ${styles.inner}`}>
-        <a className={styles.side} href="#about">
-          About
-        </a>
+        <div className={styles.side}>
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+        </div>
         <a className={styles.brand} href="#top">
           {profile.name.toUpperCase()}
         </a>
