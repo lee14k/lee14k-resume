@@ -1,0 +1,45 @@
+.heart {
+  position: absolute;
+  bottom: 88%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px rgba(26, 31, 22, 0.22));
+  animation: float 2.6s linear both;
+}
+
+.cut {
+  fill: var(--white);
+  stroke: var(--white);
+  stroke-width: 20px;
+  stroke-linejoin: round;
+}
+
+.fill {
+  fill: var(--ink);
+}
+
+/* Pops out like a sticker, then wanders up and shrinks away. */
+@keyframes float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 14px) rotate(0deg) scale(0.2);
+    animation-timing-function: cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -6px) rotate(var(--tilt)) scale(1);
+    animation-timing-function: ease-in-out;
+  }
+  50% {
+    transform: translate(calc(-50% + var(--drift)), -40px) rotate(calc(var(--tilt) * -0.6)) scale(1);
+    animation-timing-function: ease-in-out;
+  }
+  /* Shrinks instead of fading: the black line looks muddy when it is see-through. */
+  78% {
+    transform: translate(calc(-50% + var(--drift) * 0.6), -72px) rotate(calc(var(--tilt) * 0.3)) scale(0.95);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--drift) * 0.4), -88px) rotate(calc(var(--tilt) * 0.5)) scale(0);
+  }
+}

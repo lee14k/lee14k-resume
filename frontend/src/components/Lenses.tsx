@@ -23,7 +23,7 @@ export function Lenses() {
             width={180}
             height={158}
             tilt={6}
-            dot="pink"
+            dot="teal"
           />
         </div>
         <ul className={styles.list}>

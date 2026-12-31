@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Cat, CatPeek } from "./Cat";
 import type { CatPose } from "./Cat";
-import { findLedge, findTargets, nudge, shove, tremble } from "./catTricks";
+import { findLedge, findTargets, nudge, rumble, shove } from "./catTricks";
 import type { Point, Target, Undo } from "./catTricks";
 import styles from "./CatVisit.module.css";
+import { PurrHearts } from "./PurrHearts";
 
 /**
  * Quiet time before the cat shows up. Add ?cat to the address to see it after
@@ -34,6 +35,8 @@ export function CatVisit() {
   const boxRef = useRef<HTMLDivElement>(null);
   const ledgeRef = useRef<HTMLDivElement>(null);
   const headRef = useRef<HTMLDivElement>(null);
+  const furRef = useRef<HTMLDivElement>(null);
+  const heartsRef = useRef<HTMLDivElement>(null);
   const [pose, setPose] = useState<Pose | null>(null);
   const [flip, setFlip] = useState(false);
 
@@ -148,7 +151,7 @@ export function CatVisit() {
       await travel(stop, start, y, WALK_SPEED, signal);
     }
 
-    /** Rises behind an edge, closes its eyes and purrs until the edge buzzes. */
+    /** Rises behind an edge, closes its eyes and purrs, hearts and all. */
     async function purr(navBottom: number, signal: AbortSignal) {
       const ledge = ledgeRef.current!;
       const head = headRef.current!;
@@ -170,7 +173,8 @@ export function CatVisit() {
       await rise("0 50%", "0 0", 480);
       await wait(1300, signal);
       setPose("purr");
-      if (el) undo.push(tremble(el));
+      undo.push(rumble(furRef.current!, 0.6));
+      if (el) undo.push(rumble(el, 0.35));
       await wait(6500, signal);
       undo.splice(0).forEach((fix) => fix());
       setPose("peek");
@@ -232,6 +236,7 @@ export function CatVisit() {
         leaving = true;
         if (trick === "purr") {
           const head = headRef.current!;
+          heartsRef.current?.animate({ opacity: 0 }, { duration: 140, fill: "forwards" });
           await head.animate([{ translate: getComputedStyle(head).translate }, { translate: "0 104%" }], {
             duration: 160,
             fill: "forwards",
@@ -303,11 +308,18 @@ export function CatVisit() {
         ) : null}
       </div>
       <div ref={ledgeRef} className={styles.ledge} data-peeking={peeking}>
-        <div ref={headRef}>
-          <div className={pose === "purr" ? styles.purr : undefined}>
-            <CatPeek happy={pose === "purr"} />
+        <div className={styles.clip}>
+          <div ref={headRef}>
+            <div ref={furRef} className={pose === "purr" ? styles.purr : undefined}>
+              <CatPeek happy={pose === "purr"} />
+            </div>
           </div>
         </div>
+        {pose === "purr" ? (
+          <div ref={heartsRef}>
+            <PurrHearts />
+          </div>
+        ) : null}
       </div>
     </div>
   );

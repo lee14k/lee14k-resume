@@ -29,17 +29,17 @@
 
 .list li[data-kind="education"] {
   --plate: var(--teal);
-  --dot: var(--lime);
+  --dot: var(--teal-dot);
 }
 
 .list li[data-kind="research"] {
   --plate: var(--lime);
-  --dot: var(--teal);
+  --dot: var(--lime-dot);
 }
 
 .list li[data-kind="project"] {
   --plate: var(--orange);
-  --dot: var(--pink);
+  --dot: var(--orange-dot);
 }
 
 .list li[data-kind="pivot"] {

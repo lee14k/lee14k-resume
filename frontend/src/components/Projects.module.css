@@ -75,22 +75,22 @@
 
 .panel[data-ink="orange"] {
   --plate: var(--orange);
-  --dot: var(--pink);
+  --dot: var(--orange-dot);
 }
 
 .panel[data-ink="lime"] {
   --plate: var(--lime);
-  --dot: var(--teal);
+  --dot: var(--lime-dot);
 }
 
 .panel[data-ink="pink"] {
   --plate: var(--pink);
-  --dot: var(--teal);
+  --dot: var(--pink-dot);
 }
 
 .panel[data-ink="teal"] {
   --plate: var(--teal);
-  --dot: var(--orange);
+  --dot: var(--teal-dot);
 }
 
 .panel::before {
@@ -218,7 +218,7 @@
 
 .item {
   --plate: var(--teal);
-  --dot: var(--lime);
+  --dot: var(--teal-dot);
   display: grid;
   align-content: start;
   gap: 1.1rem;
@@ -227,19 +227,19 @@
 .item:nth-child(8n + 2),
 .item:nth-child(8n + 7) {
   --plate: var(--pink);
-  --dot: var(--orange);
+  --dot: var(--pink-dot);
 }
 
 .item:nth-child(8n + 3),
 .item:nth-child(8n + 6) {
   --plate: var(--lime);
-  --dot: var(--teal);
+  --dot: var(--lime-dot);
 }
 
 .item:nth-child(8n + 4),
 .item:nth-child(8n + 5) {
   --plate: var(--orange);
-  --dot: var(--pink);
+  --dot: var(--orange-dot);
 }
 
 .plate {

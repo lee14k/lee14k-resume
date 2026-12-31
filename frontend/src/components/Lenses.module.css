@@ -11,7 +11,7 @@
   inset: 45% 0 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(circle, var(--teal) 34%, transparent 39%) 50% 0 / 12px 12px;
+  background: radial-gradient(circle, var(--lime-dot) 34%, transparent 39%) 50% 0 / 12px 12px;
   -webkit-mask: linear-gradient(to bottom, transparent, #000);
   mask: linear-gradient(to bottom, transparent, #000);
 }

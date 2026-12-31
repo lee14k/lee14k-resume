@@ -92,14 +92,20 @@ export function shove(target: Target): Undo {
   return target.kind === "sticker" && Math.random() < FALL_CHANCE ? drop(target) : tilt(target);
 }
 
-/** The faint buzz of something with a purring cat behind it. */
-export function tremble(el: HTMLElement): Undo {
-  const buzz = el.animate([{ translate: "0 0" }, { translate: "0.9px 0.7px" }], {
-    duration: 45,
-    iterations: Infinity,
-    direction: "alternate",
+/** One breath in and out. Matches the breathe keyframes in CatVisit.module.css. */
+const BREATH_MS = 2600;
+const RUMBLES_PER_BREATH = 22;
+
+/** A purr that swells and fades with each breath. `px` is how far it moves at its strongest. */
+export function rumble(el: HTMLElement, px: number): Undo {
+  const steps = RUMBLES_PER_BREATH * 2;
+  const frames = Array.from({ length: steps + 1 }, (_, i) => {
+    const swell = Math.sin((Math.PI * i) / steps) ** 2;
+    const side = i % 2 ? 1 : -1;
+    return { translate: `0 ${(px * swell * side).toFixed(3)}px`, easing: "ease-in-out" };
   });
-  return () => buzz.cancel();
+  const purring = el.animate(frames, { duration: BREATH_MS, iterations: Infinity });
+  return () => purring.cancel();
 }
 
 export type Ledge = Point & { angle: number; el: HTMLElement | null };

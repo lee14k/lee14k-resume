@@ -5,9 +5,14 @@
   --ink-muted: #5a6454;
   --pink: #ff4fa3;
   --pink-soft: #ffd0e6;
-  --orange: #ff7a1a;
+  --orange: #ff8f3f;
   --teal: #2ec4b6;
   --lime: #c8f07a;
+  /* The halftone color that goes with each ink, everywhere on the page. */
+  --pink-dot: var(--teal);
+  --teal-dot: var(--orange);
+  --orange-dot: var(--pink);
+  --lime-dot: var(--teal);
   --lime-deep: #9fd63a;
   --white: #ffffff;
   --line: rgba(26, 31, 22, 0.1);

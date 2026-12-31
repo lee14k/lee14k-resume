@@ -89,17 +89,17 @@
 
 .pink {
   color: var(--pink);
-  --ink-2: var(--teal);
+  --ink-2: var(--pink-dot);
 }
 
 .teal {
   color: var(--teal);
-  --ink-2: var(--orange);
+  --ink-2: var(--teal-dot);
 }
 
 .orange {
   color: var(--orange);
-  --ink-2: var(--pink);
+  --ink-2: var(--orange-dot);
 }
 
 .specialty {
