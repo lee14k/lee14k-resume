@@ -1,0 +1,47 @@
+.bit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: 10px;
+  height: 10px;
+  margin: -5px;
+  border-radius: 2px;
+  background: var(--ink);
+  pointer-events: none;
+  animation: fly 0.75s cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
+}
+
+.pink {
+  --ink: var(--pink);
+}
+
+.teal {
+  --ink: var(--teal);
+}
+
+.orange {
+  --ink: var(--orange);
+}
+
+.lime {
+  --ink: var(--lime-deep);
+}
+
+.round {
+  border-radius: 50%;
+}
+
+@keyframes fly {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.4);
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--spin)) scale(1);
+  }
+}

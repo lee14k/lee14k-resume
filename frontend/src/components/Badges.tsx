@@ -1,8 +1,9 @@
-import { useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { profile } from "../content/profile";
 import type { BadgeArt } from "../content/profile";
 import styles from "./Badges.module.css";
+import { Confetti } from "./Confetti";
+import { useRestick } from "./useRestick";
 
 /** Each drawing is a solid black shape with color laid on top, so the ink line
     varies in weight like the other stickers. `shade` is a halftone fill. */
@@ -87,27 +88,30 @@ const art: Record<BadgeArt, (shade: string) => ReactNode> = {
 const tilts = [-5, 4, -3, 6];
 
 function Badge({ name, tilt: restingTilt }: { name: BadgeArt; tilt: number }) {
-  const [tilt, setTilt] = useState(restingTilt);
+  const { tilt, bits, restick, removeBit } = useRestick(restingTilt);
   const shadeId = `shade-${name}`;
   const drawing = art[name](`url(#${shadeId})`);
   return (
-    <svg
-      className={styles.art}
-      data-cat="sticker"
-      viewBox="0 0 200 200"
-      aria-hidden="true"
-      style={{ "--tilt": `${tilt}deg` } as CSSProperties}
-      onClick={() => setTilt(-tilt)}
-    >
-      <pattern id={shadeId} width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
-        <circle cx="3.25" cy="3.25" r="2.2" />
-      </pattern>
-      {/* The drawing again, swollen and white: the die-cut border. */}
-      <g className={styles.cut}>{drawing}</g>
-      <g strokeLinejoin="round" strokeLinecap="round">
-        {drawing}
-      </g>
-    </svg>
+    <div className={styles.sticker}>
+      <svg
+        className={styles.art}
+        data-cat="sticker"
+        viewBox="0 0 200 200"
+        aria-hidden="true"
+        style={{ "--tilt": `${tilt}deg` } as CSSProperties}
+        onClick={(event) => restick(event.currentTarget)}
+      >
+        <pattern id={shadeId} width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+          <circle cx="3.25" cy="3.25" r="2.2" />
+        </pattern>
+        {/* The drawing again, swollen and white: the die-cut border. */}
+        <g className={styles.cut}>{drawing}</g>
+        <g strokeLinejoin="round" strokeLinecap="round">
+          {drawing}
+        </g>
+      </svg>
+      <Confetti bits={bits} onDone={removeBit} />
+    </div>
   );
 }
 
