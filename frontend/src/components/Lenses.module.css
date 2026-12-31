@@ -1,17 +1,60 @@
+/* A full-width sheet, with the same fading halftone as the project panels. */
 .section {
-  border-top: 1px solid var(--line);
+  position: relative;
+  isolation: isolate;
+  background: var(--lime);
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--teal) 34%, transparent 39%) 50% 0 / 12px 12px;
+  -webkit-mask: linear-gradient(to bottom, transparent, #000);
+  mask: linear-gradient(to bottom, transparent, #000);
 }
 
 .intro {
   display: flex;
   justify-content: space-between;
-  align-items: end;
+  align-items: center;
   gap: 2rem;
-  margin-bottom: var(--space-lg);
+  margin-bottom: 3.5rem;
+}
+
+/* .section in front, to outrank the shared heading styles. */
+.section .eyebrow {
+  color: var(--ink);
+}
+
+/* Two inks, like the hero headline: the solid words over a loose halftone copy. */
+.section .title {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  font-size: clamp(2.3rem, 8.5vw, 4.4rem);
+  line-height: 1;
+}
+
+.title::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: transparent;
+  background: radial-gradient(circle, var(--white) 42%, transparent 47%) 0 0 / 0.08em 0.08em;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transform: translate(0.07em, 0.065em);
+  pointer-events: none;
 }
 
 .sticker {
-  width: min(160px, 28vw);
+  width: min(240px, 28vw);
+  margin-right: 1.5rem;
 }
 
 .list {
@@ -20,61 +63,105 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem 2.5rem;
+  gap: 2rem;
+  align-items: start;
 }
 
-.item {
-  display: grid;
-  gap: 0.65rem;
-  align-content: start;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
+.note {
+  --tape: #ffc6e1;
+  position: relative;
+  padding: 2.6rem 1.6rem 1.7rem;
+  background: var(--white);
+  box-shadow: 0 8px 18px rgba(26, 31, 22, 0.18);
+  transform: rotate(-1.6deg);
 }
 
-.number {
+.note:nth-child(2) {
+  --tape: #ffd0ad;
+  margin-top: 1.6rem;
+  transform: rotate(1.1deg);
+}
+
+.note:nth-child(3) {
+  --tape: #b9ece7;
+  margin-top: 0.4rem;
+  transform: rotate(-0.7deg);
+}
+
+/* Tape, torn like the labels in the path section. */
+.note::before {
+  content: "";
+  position: absolute;
+  top: -0.95rem;
+  left: 50%;
+  width: 7rem;
+  height: 1.9rem;
+  background: var(--tape);
+  transform: translateX(-50%) rotate(-3deg);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - 5px) 25%,
+    100% 50%,
+    calc(100% - 5px) 75%,
+    100% 100%,
+    0 100%,
+    5px 75%,
+    0 50%,
+    5px 25%
+  );
+}
+
+.note:nth-child(2)::before {
+  left: 42%;
+  transform: translateX(-50%) rotate(2.5deg);
+}
+
+.note:nth-child(3)::before {
+  left: 56%;
+}
+
+.note h3 {
+  margin: 0 0 0.6rem;
   font-family: var(--font-display);
-  color: var(--pink);
-  font-size: 1.1rem;
-  letter-spacing: 0.04em;
-}
-
-.item h3 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: 1.7rem;
   font-weight: 600;
+  line-height: 1.15;
 }
 
-.item p {
+.note p {
   margin: 0;
-  color: var(--ink-muted);
-  font-size: 0.98rem;
+  font-size: 1rem;
 }
 
-@media (max-width: 800px) {
-  .list {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-    text-align: center;
-  }
-
+@media (max-width: 860px) {
   .intro {
-    flex-direction: column;
-    align-items: center;
+    flex-direction: column-reverse;
+    gap: 1.25rem;
+    margin-bottom: 2.75rem;
     text-align: center;
-    margin-bottom: var(--space-md);
-  }
-
-  .item p {
-    max-width: 36rem;
-    margin-inline: auto;
   }
 
   .sticker {
-    width: 100px;
+    width: 130px;
+    margin: 0;
   }
 
-  .item h3 {
-    font-size: 1.3rem;
+  .section .eyebrow,
+  .section .title {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .list {
+    grid-template-columns: minmax(0, 32rem);
+    justify-content: center;
+    gap: 2.4rem;
+  }
+
+  .note,
+  .note:nth-child(n) {
+    margin-top: 0;
+    padding: 2.1rem 1.35rem 1.5rem;
   }
 }

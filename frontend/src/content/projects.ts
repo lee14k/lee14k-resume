@@ -21,6 +21,8 @@ export type Project = {
   links?: ProjectLink[];
   /** Screenshots are 1200×750. */
   image?: { src: string; alt: string };
+  /** Printed large in place of a screenshot. Repeats something the summary says. */
+  figure?: { big: string; small: string };
   /** Shown as a large print panel in this ink. Panels need a screenshot. */
   featured?: Ink;
   kind: "work" | "side";
@@ -80,6 +82,7 @@ export const projects: Project[] = [
     summary:
       "One web portal serving multiple insurance providers. I co-lead the architecture and delivery, and scope features directly with the business side.",
     links: [{ label: "cleverbenefits.com", href: "https://cleverbenefits.com/" }],
+    figure: { big: "1 portal", small: "many insurers" },
     kind: "work",
   },
   {
@@ -105,6 +108,7 @@ export const projects: Project[] = [
     summary:
       "Scheduling software for 12+ enterprise customers. I rebuilt the filtering, which cut latency by 20%, and redesigned data sync, which cut sync time by 25% and client sync errors by 30%.",
     links: [{ label: "bluetread.com", href: "https://www.bluetread.com/" }],
+    figure: { big: "−20%", small: "latency" },
     kind: "work",
   },
   {
@@ -114,6 +118,7 @@ export const projects: Project[] = [
     tags: ["C#", "Vue", "Integrations"],
     summary:
       "Co-led moving 50K+ lines of a payments app from Visual Basic to C# and Vue. I also fixed production problems with its PayPal and JPMorgan Chase integrations.",
+    figure: { big: "50K+", small: "lines moved" },
     kind: "work",
   },
   {
@@ -123,6 +128,7 @@ export const projects: Project[] = [
     tags: ["Workday", "AtScale", "Snowflake"],
     summary:
       "Replaced manual analysis of 300K+ rows with an automated check between Workday and internal systems. Separate work on real-time metrics saves the finance team over $100K a year.",
+    figure: { big: "300K+", small: "rows checked automatically" },
     kind: "work",
   },
   {
@@ -191,6 +197,7 @@ export const projects: Project[] = [
       { label: "Live app", href: "https://lee14k.github.io/chinese-helper/" },
       { label: "Code", href: "https://github.com/lee14k/chinese-helper" },
     ],
+    figure: { big: "你好", small: "hello" },
     kind: "side",
   },
 ];

@@ -160,50 +160,49 @@
   transform: rotate(0deg) translateY(-4px);
 }
 
-/* Everything else. */
+/* Everything else: smaller plates in the same inks, two to a row. */
 
 .moreHeader {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 2rem;
-  margin-top: var(--space-lg);
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--line-strong);
+  gap: 0.75rem 2rem;
+  margin-top: calc(var(--space-lg) * 1.5);
 }
 
 .moreHeader h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
   font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
 }
 
 .filters {
   display: flex;
-  gap: 1.25rem;
+  gap: 0.35rem;
 }
 
+/* The chosen filter gets a strip of tape, like the labels in the path below. */
 .filter,
 .filterActive {
   border: none;
   background: transparent;
-  padding: 0.35rem 0;
+  padding: 0.35rem 1rem;
   min-height: 2.5rem;
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--ink-muted);
   touch-action: manipulation;
 }
 
 .filterActive {
   color: var(--ink);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--pink);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.35em;
+  background: linear-gradient(var(--lime) 0 0) center / 100% 1.95rem no-repeat;
+  transform: rotate(-2deg);
 }
 
 .filter:hover {
@@ -212,60 +211,152 @@
 
 .list {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem 2.25rem;
+  margin-top: 2rem;
 }
 
 .item {
+  --plate: var(--teal);
+  --dot: var(--lime);
   display: grid;
-  grid-template-columns: 5rem minmax(0, 1fr) 10rem;
-  gap: 0.5rem 1.5rem;
-  padding: 1.15rem 0;
-  border-bottom: 1px solid var(--line);
+  align-content: start;
+  gap: 1.1rem;
 }
 
-.item .year {
-  color: var(--ink-muted);
-  padding-top: 0.15rem;
+.item:nth-child(8n + 2),
+.item:nth-child(8n + 7) {
+  --plate: var(--pink);
+  --dot: var(--orange);
+}
+
+.item:nth-child(8n + 3),
+.item:nth-child(8n + 6) {
+  --plate: var(--lime);
+  --dot: var(--teal);
+}
+
+.item:nth-child(8n + 4),
+.item:nth-child(8n + 5) {
+  --plate: var(--orange);
+  --dot: var(--pink);
+}
+
+.plate {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  height: 15rem;
+  padding: 0 1.75rem;
+  background: var(--plate);
+}
+
+.plate::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 30%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--dot) 34%, transparent 39%) 0 0 / 12px 12px;
+  -webkit-mask: linear-gradient(to right, transparent, #000 80%);
+  mask: linear-gradient(to right, transparent, #000 80%);
+}
+
+.plate .shot {
+  justify-self: center;
+  width: min(100%, 21rem);
+  border: 6px solid var(--white);
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(26, 31, 22, 0.24);
+  transform: rotate(-1.8deg);
+}
+
+.item:nth-child(even) .plate .shot {
+  transform: rotate(1.8deg);
+}
+
+.plate a.shot:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+/* Two-ink type, like the headline: a solid word over a loose halftone copy. */
+.figure {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.figure span {
+  position: relative;
+  isolation: isolate;
+  font-size: clamp(4.2rem, 8.4vw, 6.4rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.figure span::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: transparent;
+  background: radial-gradient(circle, var(--white) 42%, transparent 47%) 0 0 / 0.075em 0.075em;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transform: translate(0.075em, 0.07em);
 }
 
 .body {
   display: grid;
-  align-content: start;
-  gap: 0.2rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 1rem;
+  align-items: baseline;
+}
+
+.body > :not(h4, .year) {
+  grid-column: 1 / -1;
+}
+
+.item .year {
+  color: var(--ink-muted);
 }
 
 .item h4 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.4rem;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.25;
 }
 
 .item h4 a {
   text-decoration: none;
 }
 
-.item h4 a:hover,
-.item .links a:hover {
-  color: var(--pink);
+.item h4 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.12em;
 }
 
 .item p {
   margin: 0;
-  max-width: 42rem;
+}
+
+.item .body p {
   color: var(--ink-muted);
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   line-height: 1.55;
-}
-
-.item .shot {
-  align-self: start;
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-}
-
-.item a.shot:hover {
-  transform: translateY(-3px);
 }
 
 @media (max-width: 860px) {
@@ -311,22 +402,26 @@
     overflow-wrap: anywhere;
   }
 
-  .item {
-    grid-template-columns: minmax(0, 1fr) 6.5rem;
-    gap: 0.15rem 1rem;
+  .moreHeader {
+    justify-content: center;
+    text-align: center;
   }
 
-  .item .year,
-  .body {
-    grid-column: 1;
+  .moreHeader h3 {
+    width: 100%;
   }
 
-  .item .shot {
-    grid-column: 2;
-    grid-row: 1 / span 2;
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
   }
 
-  .item:not(:has(.shot)) .body {
-    grid-column: 1 / -1;
+  .plate {
+    height: 10.5rem;
+    padding: 0 1.25rem;
+  }
+
+  .plate .shot {
+    width: min(100%, 14rem);
   }
 }

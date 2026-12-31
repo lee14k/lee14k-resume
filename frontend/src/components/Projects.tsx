@@ -139,14 +139,23 @@ export function Projects() {
         <div className={styles.list}>
           {visible.map((project) => (
             <article key={project.id} id={`project-${project.id}`} className={styles.item}>
-              <span className={styles.year}>{project.year}</span>
+              <div className={styles.plate}>
+                {project.figure ? (
+                  <p className={styles.figure} aria-hidden="true">
+                    <span data-text={project.figure.big}>{project.figure.big}</span>
+                    {project.figure.small}
+                  </p>
+                ) : (
+                  <Shot project={project} />
+                )}
+              </div>
               <div className={styles.body}>
                 <h4>
                   <Title project={project} />
                 </h4>
+                {project.year ? <span className={styles.year}>{project.year}</span> : null}
                 <Details project={project} />
               </div>
-              <Shot project={project} />
             </article>
           ))}
         </div>
