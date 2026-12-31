@@ -1,0 +1,186 @@
+.cat {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 4px 4px rgba(26, 31, 22, 0.18));
+}
+
+/* Shapes are filled; the curled tail is a thick round stroke. The
+   edge and gap layers draw the same shapes again, fattened in white. */
+.near {
+  --fur: #fc611e;
+}
+
+.far {
+  --fur: #e75d1f;
+}
+
+.near path,
+.far path,
+.near circle,
+.far circle {
+  fill: var(--fur);
+}
+
+.edge path,
+.gap path,
+.edge circle,
+.gap circle {
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: var(--extra);
+}
+
+.edge {
+  --extra: 30px;
+}
+
+.gap {
+  --extra: 11px;
+}
+
+.near .limb,
+.far .limb,
+.edge .limb,
+.gap .limb {
+  fill: none;
+  stroke: var(--fur, #fff);
+  stroke-width: calc(var(--w) + var(--extra, 0px));
+}
+
+.whiskers {
+  fill: none;
+  stroke: #d94918;
+  stroke-width: 5;
+}
+
+.eye {
+  transform-origin: 186px 229px;
+  animation: blink 3.4s linear infinite;
+}
+
+.tail {
+  transform-origin: 640px 184px;
+  animation: sway 1.5s ease-in-out infinite alternate;
+}
+
+/* Walking. Each leg pushes back along the ground, then lifts and swings forward. */
+.walk .leg {
+  animation: stride 1s linear infinite;
+}
+
+.walk .hindFar {
+  animation-delay: -0.5s;
+}
+
+.walk .frontNear {
+  animation-delay: -0.25s;
+}
+
+.walk .frontFar {
+  animation-delay: -0.75s;
+}
+
+/* Sitting. */
+.sitHead {
+  transform: translate(76px, -86px);
+}
+
+.sitTail {
+  transform-origin: 580px 462px;
+  animation: flick 2.2s ease-in-out infinite;
+}
+
+/* Two polite taps, then the shove. It lands at 72% of 1900ms. */
+.swat .frontNear {
+  animation: reach 1.9s ease-in-out both;
+}
+
+.leap {
+  transform-origin: 450px 300px;
+  animation: bound 0.42s ease-in-out infinite;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes flick {
+  0%,
+  55%,
+  100% {
+    transform: rotate(0deg);
+  }
+  68% {
+    transform: rotate(-9deg);
+  }
+  80% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  94%,
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes bound {
+  0%,
+  100% {
+    transform: translateY(40px) rotate(-7deg);
+  }
+  50% {
+    transform: translateY(-40px) rotate(7deg);
+  }
+}
+
+@keyframes stride {
+  0%,
+  100% {
+    transform: rotate(21deg);
+  }
+  60% {
+    transform: rotate(-21deg);
+  }
+  80% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+/* 67 degrees is the angle the leg has in the logo. */
+@keyframes reach {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  16%,
+  36% {
+    transform: rotate(50deg);
+  }
+  27%,
+  47% {
+    transform: rotate(67deg);
+  }
+  62% {
+    transform: rotate(30deg);
+  }
+  72% {
+    transform: rotate(88deg);
+  }
+  84% {
+    transform: rotate(67deg);
+  }
+}

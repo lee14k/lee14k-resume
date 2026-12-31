@@ -78,6 +78,7 @@ export function Sticker({ src, width, height, tilt: restingTilt, dot, className 
         src={src}
         alt=""
         aria-hidden="true"
+        data-cat="sticker"
         width={width}
         height={height}
         draggable={false}

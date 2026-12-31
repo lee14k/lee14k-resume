@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { MouseEvent, PointerEvent } from "react";
 import { profile } from "../content/profile";
 import styles from "./CommitGraph.module.css";
 
@@ -95,6 +96,56 @@ function busyBoards(days: ContributionDay[]): YearBoard[] {
   return busy.length ? busy : boards;
 }
 
+const RIPPLE_WEEKS = 9;
+
+/** Finds the day under a point. The gaps between squares count as the square beside them. */
+function cellAt(x: number, y: number) {
+  const grid = document.elementsFromPoint(x, y).find((el) => el instanceof HTMLElement && "grid" in el.dataset);
+  if (!grid) return null;
+  const rect = grid.getBoundingClientRect();
+  const col = Math.min(Math.floor(((x - rect.left) / rect.width) * grid.children.length), grid.children.length - 1);
+  const row = Math.min(Math.floor(((y - rect.top) / rect.height) * 7), 6);
+  const cell = grid.children[col]?.children[row];
+  return cell instanceof HTMLElement && cell.dataset.level ? cell : null;
+}
+
+/** Sends a wave of wet ink out from one square. `reach` is in squares. */
+function ripple(cell: HTMLElement, reach: number) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const week = cell.parentElement!;
+  const weeks = [...week.parentElement!.children];
+  const col = weeks.indexOf(week);
+  const row = [...week.children].indexOf(cell);
+
+  for (let c = Math.max(0, col - reach); c <= Math.min(weeks.length - 1, col + reach); c++) {
+    for (let r = 0; r < 7; r++) {
+      const distance = Math.hypot(c - col, r - row);
+      const square = weeks[c].children[r] as HTMLElement;
+      if (distance > reach || !square.dataset.level) continue;
+      const strength = 1 - distance / (reach + 1);
+      square.animate(
+        [
+          { transform: "none", borderRadius: "2px" },
+          { transform: `scale(${1 + 0.85 * strength})`, borderRadius: "50%", offset: 0.35 },
+          { transform: `scale(${1 - 0.3 * strength})`, borderRadius: "50%", offset: 0.7 },
+          { transform: "none", borderRadius: "2px" },
+        ],
+        { duration: 520, delay: distance * 45, easing: "ease-out" },
+      );
+    }
+  }
+}
+
+function describe(date: string, count: number) {
+  const day = new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
+    timeZone: "UTC",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+  return `${day}: ${count === 0 ? "nothing, I was resting" : `${count} contribution${count === 1 ? "" : "s"}`}`;
+}
+
 function WeekGrid({
   weeks,
   className,
@@ -111,6 +162,7 @@ function WeekGrid({
   return (
     <div
       className={className}
+      data-grid
       style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}
     >
       {weeks.map((week, wi) => (
@@ -123,7 +175,8 @@ function WeekGrid({
                 key={day.date}
                 className={cellClassName}
                 data-level={levelForCount(day.count)}
-                title={`${day.date}: ${day.count} contribution${day.count === 1 ? "" : "s"}`}
+                data-date={day.date}
+                data-count={day.count}
               />
             ),
           )}
@@ -138,6 +191,42 @@ export function CommitGraph() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const calendarRef = useRef<HTMLDivElement>(null);
+  // Written to directly, so moving across the graph never re-renders a thousand squares.
+  const readoutRef = useRef<HTMLParagraphElement>(null);
+  const lastCell = useRef<HTMLElement | null>(null);
+
+  function read(cell: HTMLElement) {
+    if (readoutRef.current) {
+      readoutRef.current.textContent = describe(cell.dataset.date!, Number(cell.dataset.count));
+    }
+  }
+
+  function trail(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType === "touch") return;
+    const cell = cellAt(event.clientX, event.clientY);
+    if (!cell || cell === lastCell.current) return;
+    lastCell.current = cell;
+    ripple(cell, 2);
+    read(cell);
+  }
+
+  function splash(event: MouseEvent<HTMLDivElement>) {
+    const cell = cellAt(event.clientX, event.clientY);
+    if (!cell) return;
+    ripple(cell, RIPPLE_WEEKS);
+    read(cell);
+  }
+
+  // The visiting cat walks across the graph and leaves paw prints.
+  useEffect(() => {
+    function onStep(event: Event) {
+      const { x, y } = (event as CustomEvent<{ x: number; y: number }>).detail;
+      const cell = cellAt(x, y);
+      if (cell) ripple(cell, 3);
+    }
+    window.addEventListener("cat-step", onStep);
+    return () => window.removeEventListener("cat-step", onStep);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -209,7 +298,7 @@ export function CommitGraph() {
           </div>
         </div>
 
-        <div className={styles.panel}>
+        <div className={styles.panel} onPointerMove={trail} onClick={splash}>
           {loading && <p className={styles.status}>Loading contribution graph…</p>}
           {error && (
             <p className={styles.status}>
@@ -224,9 +313,13 @@ export function CommitGraph() {
             <>
               <p className={styles.panelLabel}>{firstYear ? `${firstYear} to today` : "All years"}</p>
               <p className={styles.scrollHint}>Swipe to see earlier weeks</p>
-              <div className={styles.scroll} ref={calendarRef}>
+              <p className={styles.readout} ref={readoutRef}>
+                Run your cursor over the squares, or tap one.
+              </p>
+              <div className={styles.scroll} ref={calendarRef} data-cat="graph">
                 <div
                   className={styles.graph}
+                  data-grid
                   style={{ gridTemplateColumns: `repeat(${weeks.length}, var(--cell))` }}
                   role="img"
                   aria-label={`GitHub contribution calendar for ${data.username}`}
@@ -241,7 +334,8 @@ export function CommitGraph() {
                             key={day.date}
                             className={styles.cell}
                             data-level={levelForCount(day.count)}
-                            title={`${day.date}: ${day.count} contribution${day.count === 1 ? "" : "s"}`}
+                            data-date={day.date}
+                            data-count={day.count}
                           />
                         ),
                       )}

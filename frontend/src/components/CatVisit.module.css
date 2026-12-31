@@ -1,0 +1,15 @@
+/* Never blocks a click: the cat only ever sits on top of the page. */
+.box {
+  position: fixed;
+  z-index: 15;
+  top: 0;
+  left: 0;
+  width: clamp(136px, 19vw, 240px);
+  aspect-ratio: 900 / 500;
+  pointer-events: none;
+  transform: translateX(-120%);
+}
+
+.flip {
+  transform: scaleX(-1);
+}

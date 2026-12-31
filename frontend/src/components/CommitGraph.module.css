@@ -55,9 +55,23 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: 0.5rem;
-  max-width: 100%;
+  /* Room for squares to swell without being clipped. */
+  padding: 8px 8px 0.6rem;
+  margin-inline: -8px;
+  max-width: calc(100% + 16px);
   scrollbar-width: thin;
+}
+
+.readout {
+  margin: 0 0 0.35rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cell,
+.yearCell {
+  cursor: pointer;
 }
 
 .graph {
@@ -221,6 +235,7 @@
   }
 
   .panelLabel,
+  .readout,
   .scrollHint,
   .yearHint,
   .footnote,

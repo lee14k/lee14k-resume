@@ -28,13 +28,22 @@ function Title({ project }: { project: Project }) {
 
 /** The screenshot repeats the title's link, so it stays out of the tab order. */
 function Shot({ project }: { project: Project }) {
+  // Only the large panels are worth the cat's time.
+  const cat = project.featured ? "shot" : undefined;
   if (!project.image) return null;
   const img = (
     <img src={project.image.src} alt={project.image.alt} width={1200} height={750} loading="lazy" />
   );
-  if (!project.links) return <div className={styles.shot}>{img}</div>;
+  if (!project.links) return <div className={styles.shot} data-cat={cat}>{img}</div>;
   return (
-    <a className={styles.shot} href={project.links[0].href} target="_blank" rel="noreferrer" tabIndex={-1}>
+    <a
+      className={styles.shot}
+      href={project.links[0].href}
+      target="_blank"
+      rel="noreferrer"
+      tabIndex={-1}
+      data-cat={cat}
+    >
       {img}
     </a>
   );

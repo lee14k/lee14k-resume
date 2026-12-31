@@ -93,6 +93,7 @@ function Badge({ name, tilt: restingTilt }: { name: BadgeArt; tilt: number }) {
   return (
     <svg
       className={styles.art}
+      data-cat="sticker"
       viewBox="0 0 200 200"
       aria-hidden="true"
       style={{ "--tilt": `${tilt}deg` } as CSSProperties}

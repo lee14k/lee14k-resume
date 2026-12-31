@@ -1,3 +1,4 @@
+import { CatVisit } from "./components/CatVisit";
 import { CommitGraph } from "./components/CommitGraph";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
@@ -26,6 +27,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <CatVisit />
     </>
   );
 }
