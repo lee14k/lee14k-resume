@@ -74,10 +74,10 @@ export function Projects() {
         <div className={styles.header}>
           <div>
             <p className="section__eyebrow">Projects · selected</p>
-            <h2 className="section__title">Trails, portals, and production systems.</h2>
+            <h2 className="section__title">Trail maps, motel bookings, and Pokémon cards.</h2>
             <p className="section__lede">
-              Trail maps, multi-tenant insurance, mobile products, enterprise scheduling, and a Pokémon
-              scanning side quest.
+              Some of this is client work, some is my day job, and some is side projects that got out of
+              hand.
             </p>
           </div>
           <Sticker

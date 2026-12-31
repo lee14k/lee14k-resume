@@ -21,7 +21,7 @@ export const pathEntries: PathEntry[] = [
     title: "Software Engineer II",
     org: "Clever Benefits",
     summary:
-      "Co-lead full-stack consolidation of a multi-tenant web app for multiple insurance providers — React and TypeScript on PostgreSQL with Redis and BullMQ. Own large features end-to-end and partner directly with business stakeholders without dedicated PM.",
+      "Co-lead the work of bringing multiple insurance providers onto one web app, built with React and TypeScript on PostgreSQL, Redis, and BullMQ. I own large features from start to finish and work directly with the business side, without a dedicated product manager.",
     badges: ["React", "TypeScript", "PostgreSQL", "Redis"],
     href: "https://cleverbenefits.com/",
   },
@@ -33,7 +33,7 @@ export const pathEntries: PathEntry[] = [
     title: "Software Engineer",
     org: "VISIBLE",
     summary:
-      "React Native (TypeScript) mobile app with Ruby on Rails backend serving 1500+ active users. Own the product roadmap through App Store and Play Store delivery — deep linking, spam prevention, real-time messaging, and more.",
+      "A React Native app with a Ruby on Rails backend and 1,500+ active users. I own the roadmap through App Store and Play Store releases, and I've built deep linking, spam prevention, and real-time messaging.",
     badges: ["React Native", "Rails", "Mobile"],
     href: "https://www.visible.link/",
   },
@@ -57,7 +57,7 @@ export const pathEntries: PathEntry[] = [
     title: "M.S. Computer Science (in progress)",
     org: "Georgia Institute of Technology",
     summary:
-      "OMSCS track while continuing to ship production software. Graduate research in the Design Intelligence Lab (DI Lab) on AI and learning technology.",
+      "Online master's, alongside full-time software work. I do research on AI and learning technology in the Design Intelligence Lab.",
     badges: ["OMSCS", "DI Lab"],
     href: "https://dilab.gatech.edu/",
   },
@@ -69,7 +69,7 @@ export const pathEntries: PathEntry[] = [
     title: "Graduate Research Assistant, Technical Lead",
     org: "DI Lab, Georgia Tech",
     summary:
-      "Lead engineer on MCM-TMK, the metacognitive LLM agent behind Ivy, an AI teaching assistant for Georgia Tech students. Handle on-call debugging for Ivy's production platform on AWS.",
+      "Lead engineer on MCM-TMK, the agent behind Ivy, an AI teaching assistant for Georgia Tech students. I'm also on call when Ivy breaks in production.",
     badges: ["Python", "LangChain", "FAISS", "Azure OpenAI", "AWS"],
     href: "https://dilab.gatech.edu/",
   },
@@ -81,7 +81,7 @@ export const pathEntries: PathEntry[] = [
     title: "Software Engineer",
     org: "Bluetread",
     summary:
-      "Full-stack scheduling platform for 12+ enterprise tenants (Angular, C#/.NET, MSSQL). Owned core filtering in a frontend rewrite (−20% latency) and a data sync redesign (−25% sync time, −30% client sync errors).",
+      "Scheduling software for 12+ enterprise customers, built with Angular, C#/.NET, and MSSQL. I owned the core filtering in a frontend rewrite, which cut latency by 20%, and redesigned data sync, which cut sync time by 25% and client sync errors by 30%.",
     badges: ["Angular", ".NET", "MSSQL"],
     href: "https://www.bluetread.com/",
   },
@@ -93,7 +93,7 @@ export const pathEntries: PathEntry[] = [
     title: "Software Developer",
     org: "Sentry Insurance",
     summary:
-      "Workday Adaptive Planning / HCM integrations replacing manual analysis across 300K+ rows; >$100K annual finance savings via AtScale metrics. Co-led VB→C#/Vue payment app modernization (50K+ lines) and production triage for PayPal and JP Morgan Chase.",
+      "Connected Workday Adaptive Planning and HCM to internal systems, replacing manual analysis of 300K+ rows. Metrics work in AtScale saves the finance team over $100K a year. I also co-led moving a 50K+ line payments app from Visual Basic to C# and Vue, and handled production problems with PayPal and JPMorgan Chase.",
     badges: ["C#", "Vue", "Workday", "Snowflake"],
   },
   {
@@ -104,7 +104,7 @@ export const pathEntries: PathEntry[] = [
     title: "Founder & Software Engineer",
     org: "Orange Cat Media",
     summary:
-      "Architected and deployed full-stack reservation platforms (React, Next.js, Node, C#, Prisma, PostgreSQL, AWS) generating $130K+ combined annual revenue for clients.",
+      "I design, build, and host reservation sites for clients using React, Next.js, Node, C#, Prisma, PostgreSQL, and AWS. Together they bring in $130K+ a year.",
     badges: ["Founder", "Next.js", "AWS"],
   },
   {
@@ -115,7 +115,7 @@ export const pathEntries: PathEntry[] = [
     title: "Pokémon card scanner",
     org: "Side project",
     summary:
-      "Pack and binder scanning pipeline with OCR plus a learned visual matcher (embeddings / ONNX), training tooling, and Railway-deployed services — identifying cards from handheld photos.",
+      "Identifies Pokémon cards from handheld photos of packs and binders, using text recognition and an image matcher I trained.",
     badges: ["Python", "ML", "FastAPI"],
     href: "https://github.com/lee14k/pokemon-card-scanner",
   },
@@ -127,7 +127,7 @@ export const pathEntries: PathEntry[] = [
     title: "Bronze Medal, Pokémon TCG AI Battle Challenge",
     org: "Kaggle",
     summary:
-      "Trained a transformer policy by behavior cloning, then scaled PPO self-play to a distributed cluster playing about 500K games a night, with a seeded evaluation gate deciding what shipped.",
+      "Finished 556th of 6,807 teams with an agent that learned by imitating recorded games. I also trained agents through self-play, on a cluster running about 500K games a night.",
     badges: ["PyTorch", "Reinforcement learning"],
     href: "https://www.kaggle.com/competitions/pokemon-tcg-ai-battle",
   },
@@ -138,16 +138,15 @@ export const pathEntries: PathEntry[] = [
     end: "2025",
     title: "B.S. Software Engineering",
     org: "Western Governors University",
-    summary: "Formalized engineering fundamentals while founding Orange Cat and shipping client platforms.",
+    summary: "Earned while running Orange Cat Media and building client sites.",
   },
   {
     id: "pivot-mls-se",
     kind: "pivot",
     start: "2020",
     end: "2022",
-    title: "Lab bench → software engineering",
-    summary:
-      "Moved from medical laboratory science into fullstack product work, carrying experimental rigor into shipping software.",
+    title: "Left the lab for software",
+    summary: "Moved from medical laboratory science into fullstack product work.",
     badges: ["Career pivot"],
   },
   {

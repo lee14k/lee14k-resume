@@ -10,10 +10,7 @@ export function Lenses() {
         <div className={styles.intro}>
           <div>
             <p className="section__eyebrow">About</p>
-            <h2 className="section__title">Three ways to read the work.</h2>
-            <p className={styles.lede}>
-              Not a founder/exit scoreboard — a path through labs, products, and platforms.
-            </p>
+            <h2 className="section__title">From lab bench to laptop.</h2>
           </div>
           <Sticker
             className={styles.sticker}

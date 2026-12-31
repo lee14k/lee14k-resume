@@ -193,10 +193,9 @@ export function CommitGraph() {
     <section className={`section ${styles.section}`} id="commits">
       <div className="wrap">
         <p className="section__eyebrow">GitHub · {profile.githubUsername}</p>
-        <h2 className="section__title">Commits as a public paper trail.</h2>
+        <h2 className="section__title">Yes, I really commit this much.</h2>
         <p className="section__lede">
-          Every square is a day of contributions. Real data from GitHub, fetched on the server and
-          cached daily.
+          Each square is one day. The numbers come from GitHub and refresh daily.
         </p>
 
         <div className={styles.meta}>
@@ -206,7 +205,7 @@ export function CommitGraph() {
           </div>
           <div>
             <strong>{data ? daysWithPush.toLocaleString() : "—"}</strong>
-            <span>days with a push</span>
+            <span>active days</span>
           </div>
         </div>
 
@@ -214,14 +213,17 @@ export function CommitGraph() {
           {loading && <p className={styles.status}>Loading contribution graph…</p>}
           {error && (
             <p className={styles.status}>
-              Couldn’t load live contributions ({error}). Start the API with a{" "}
-              <code>GITHUB_TOKEN</code> to populate this graph.
+              GitHub isn’t answering right now. You can see the graph on{" "}
+              <a href={profile.github} target="_blank" rel="noreferrer">
+                my profile
+              </a>
+              .
             </p>
           )}
           {!loading && !error && data && (
             <>
               <p className={styles.panelLabel}>{firstYear ? `${firstYear} to today` : "All years"}</p>
-              <p className={styles.scrollHint}>Swipe to explore · starts on the latest weeks</p>
+              <p className={styles.scrollHint}>Swipe to see earlier weeks</p>
               <div className={styles.scroll} ref={calendarRef}>
                 <div
                   className={styles.graph}
@@ -251,7 +253,7 @@ export function CommitGraph() {
               <div className={styles.yearBlock}>
                 <p className={styles.panelLabel}>Year by year</p>
                 <p className={styles.yearHint}>
-                  Same GitHub grid as above — one calendar per active year, newest first.
+                  One calendar per active year, newest first.
                 </p>
                 <ul className={styles.yearList}>
                   {yearBoards.map((board) => (

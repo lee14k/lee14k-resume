@@ -10,18 +10,21 @@ export const lenses: Lens[] = [
     id: "builder",
     number: "01",
     title: "The builder",
-    body: "I ship production systems end to end — multi-tenant insurance portals, enterprise scheduling, consumer mobile apps, and reservation platforms — owning architecture through delivery.",
+    body:
+      "I've built insurance portals, scheduling software, mobile apps, and motel booking sites. I usually own the work from architecture to release, often without a product manager.",
   },
   {
     id: "range",
     number: "02",
     title: "The range",
-    body: "Founder work, agency clients, and large carriers in the same year. Same bar: clear APIs, careful data, and interfaces people can trust when money or schedules are on the line.",
+    body:
+      "I've worked for large insurance carriers and for a motel on Little Bay de Noc. Both need the prices, dates, and data to be right.",
   },
   {
     id: "research",
     number: "03",
     title: "The research path",
-    body: "Medical laboratory science first, then software engineering, now an MS in Computer Science at Georgia Tech, where I lead engineering on an LLM agent in the Design Intelligence Lab — measuring twice, shipping once, explaining the why.",
+    body:
+      "My first degree was in medical laboratory science, and I co-authored a published paper on fruit flies. Now I'm at Georgia Tech for a master's in computer science, where I'm lead engineer on an AI agent in the Design Intelligence Lab.",
   },
 ];

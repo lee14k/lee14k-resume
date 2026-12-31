@@ -30,7 +30,7 @@ export function Contact() {
       if (!response.ok) {
         setError(
           response.status === 429
-            ? "That’s a lot of messages — try again in a bit."
+            ? "That’s a lot of messages. Try again in a bit."
             : "Something went wrong sending that.",
         );
         setStatus("error");
@@ -54,7 +54,7 @@ export function Contact() {
         <div className={styles.grid}>
           {status === "sent" ? (
             <div className={styles.form} role="status">
-              <p className={styles.success}>Thanks — your message is on its way. I’ll get back to you soon.</p>
+              <p className={styles.success}>Thanks, your message is on its way. I’ll get back to you soon.</p>
               <button className="btn btn--ghost" type="button" onClick={() => setStatus("idle")}>
                 Send another
               </button>

@@ -10,13 +10,6 @@
   margin-bottom: var(--space-lg);
 }
 
-.lede {
-  max-width: 36rem;
-  color: var(--ink-muted);
-  margin: 0;
-  font-size: 1.08rem;
-}
-
 .sticker {
   width: min(160px, 28vw);
 }

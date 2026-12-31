@@ -27,7 +27,7 @@ export function Hero() {
       <div className={`wrap ${styles.grid}`}>
         <div>
           <p className={`${styles.kicker} fade-up`}>
-            {profile.location} · shipping fullstack products
+            {profile.location}
           </p>
           <p className={`${styles.intro} fade-up fade-up-delay-1`}>
             Hi, I&apos;m {profile.shortName}, and I&apos;m a

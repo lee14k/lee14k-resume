@@ -33,7 +33,7 @@ export const projects: Project[] = [
     year: "2026",
     tags: ["React", "TypeScript", "MapLibre", "FastAPI", "PostgreSQL"],
     summary:
-      "Map maker for small tourism boards in Michigan's central Upper Peninsula. Pick a theme or your own places, and it plans a driving or walking loop on real roads, then makes a print-ready 18 × 24 inch poster and a phone page with directions. Map data from Overture Maps Foundation and OpenStreetMap contributors.",
+      "Type \"a brewery tour across all three counties\" and get a print-ready 18 × 24 inch poster, plus a phone page with directions. It's for small tourism boards in Michigan's central Upper Peninsula. AI reads the request, but it isn't allowed to make up a place, a distance, or a route. Map data from Overture Maps Foundation and OpenStreetMap contributors.",
     links: [
       { label: "Live app", href: "https://loopmaker.up.railway.app/" },
       { label: "Sample map", href: "https://loopmaker.up.railway.app/t/hiawatha" },
@@ -51,7 +51,7 @@ export const projects: Project[] = [
     year: "2026–",
     tags: ["Mobile", "Maps", "Offline"],
     summary:
-      "An all-in-one trail map and navigation app with offline maps, for riding, biking, hiking, and skiing across Michigan. Launching spring 2027.",
+      "A trail map and navigation app for riding, biking, hiking, and skiing in Michigan. The maps work offline. Launching spring 2027.",
     links: [{ label: "michigantrailhead.com", href: "https://www.michigantrailhead.com/" }],
     image: { src: miTrails, alt: "Michigan Trailhead home page: Michigan Trails. One App." },
     featured: "lime",
@@ -63,7 +63,7 @@ export const projects: Project[] = [
     year: "2025–",
     tags: ["Python", "ML", "FastAPI", "ONNX"],
     summary:
-      "Side project: pack and binder scans with OCR plus a trained strip-embedding matcher. Training pipeline, Railway services, and deploy gates for real-world handheld photos.",
+      "Take one photo of a whole pack of Pokémon cards and it identifies them. It combines text recognition with an image matcher I trained to cope with real handheld photos.",
     links: [
       { label: "Live app", href: "https://pokemon-card-scanner-production.up.railway.app/" },
       { label: "Code", href: "https://github.com/lee14k/pokemon-card-scanner" },
@@ -78,7 +78,7 @@ export const projects: Project[] = [
     year: "2026–",
     tags: ["React", "TypeScript", "PostgreSQL", "Redis"],
     summary:
-      "Multi-tenant insurance portal consolidation — co-lead architecture and delivery with Redis/BullMQ job processing and stakeholder-driven scoping.",
+      "One web portal serving multiple insurance providers. I co-lead the architecture and delivery, and scope features directly with the business side.",
     links: [{ label: "cleverbenefits.com", href: "https://cleverbenefits.com/" }],
     kind: "work",
   },
@@ -88,7 +88,7 @@ export const projects: Project[] = [
     year: "2025–",
     tags: ["React Native", "Rails", "Mobile"],
     summary:
-      "Consumer mobile app for 1500+ users — roadmap ownership through store releases, including messaging, deep links, and spam prevention.",
+      "A mobile app for parents, with 1,500+ active users. I own the roadmap and the App Store and Play Store releases, and I built features including messaging, deep links, and spam prevention.",
     links: [
       { label: "App Store", href: "https://apps.apple.com/us/app/visible-the-parent-network/id6569217150" },
       { label: "visible.link", href: "https://www.visible.link/" },
@@ -103,7 +103,7 @@ export const projects: Project[] = [
     year: "2025–26",
     tags: ["Angular", ".NET", "MSSQL"],
     summary:
-      "Enterprise scheduling for 12+ tenants. Frontend rewrite filtering (−20% latency) and cross-tenant sync redesign (−25% time, −30% sync errors).",
+      "Scheduling software for 12+ enterprise customers. I rebuilt the filtering, which cut latency by 20%, and redesigned data sync, which cut sync time by 25% and client sync errors by 30%.",
     links: [{ label: "bluetread.com", href: "https://www.bluetread.com/" }],
     kind: "work",
   },
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     year: "2024–26",
     tags: ["C#", "Vue", "Integrations"],
     summary:
-      "Co-led modernization of a flagship payments app (50K+ lines VB→C#/Vue) and kept PayPal / JP Morgan Chase flows healthy in production.",
+      "Co-led moving 50K+ lines of a payments app from Visual Basic to C# and Vue. I also fixed production problems with its PayPal and JPMorgan Chase integrations.",
     kind: "work",
   },
   {
@@ -122,7 +122,7 @@ export const projects: Project[] = [
     year: "2024–26",
     tags: ["Workday", "AtScale", "Snowflake"],
     summary:
-      "Automated Workday Adaptive Planning / HCM integrations across 300K+ rows — >$100K annual savings for finance via real-time metrics.",
+      "Replaced manual analysis of 300K+ rows with an automated check between Workday and internal systems. Separate work on real-time metrics saves the finance team over $100K a year.",
     kind: "work",
   },
   {
@@ -131,7 +131,7 @@ export const projects: Project[] = [
     year: "2022–",
     tags: ["Next.js", "React", "AWS", "PostgreSQL"],
     summary:
-      "Founded Orange Cat Media and shipped fullstack booking systems on AWS generating $130K+ combined annual revenue for hospitality clients.",
+      "Bayview Motel takes bookings through a site I built at Orange Cat Media, the company I founded. Across all clients, our booking systems bring in $130K+ a year combined.",
     links: [
       { label: "Bayview Motel", href: "https://bayview-motel.com/" },
     ],
@@ -145,7 +145,7 @@ export const projects: Project[] = [
     year: "2026",
     tags: ["Maps", "Data", "Demo data"],
     summary:
-      "Interactive map of sales coverage across Minnesota and the Dakotas, with county shading, filters, and a ranked list of towns nobody has contacted. The public demo uses synthetic data.",
+      "A map of sales coverage in Minnesota and the Dakotas, including a ranked list of towns nobody has contacted. The public demo uses made-up data.",
     links: [
       { label: "Live demo", href: "https://lee14k.github.io/sales-coverage-map/" },
       { label: "Code", href: "https://github.com/lee14k/sales-coverage-map" },
@@ -159,7 +159,7 @@ export const projects: Project[] = [
     year: "2026",
     tags: ["JavaScript", "Three.js", "Tablet"],
     summary:
-      "34 tablet games for young children, from cooking, car washing, and coloring to tracing letters and reading sight words. Some are 2D and some are 3D, in styles that range from pixel art to stained glass. Public version on the way.",
+      "34 tablet games for young children, from washing cars to tracing letters. Some are 2D, some are 3D, and the art runs from pixel art to stained glass. Public version on the way.",
     image: {
       src: kidsGames,
       alt: "Six of the games: a cartoon car wash, stained-glass bees, a neon café, a felt lava hop, a porcelain jewelry shop, and pixel-art moon kittens",
@@ -186,7 +186,7 @@ export const projects: Project[] = [
     year: "2026",
     tags: ["TypeScript", "Mobile web"],
     summary:
-      "Phone web app for learning to read and write Chinese, with real, openly licensed sentences and stories matched to the characters you already know.",
+      "A phone web app for learning to read and write Chinese. It picks sentences and stories to match the characters you already know, and all of them were written by people, not AI.",
     links: [
       { label: "Live app", href: "https://lee14k.github.io/chinese-helper/" },
       { label: "Code", href: "https://github.com/lee14k/chinese-helper" },

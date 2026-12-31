@@ -8,11 +8,11 @@ export const profile = {
   shortName: "Kailee",
   location: "Pittston, PA",
   tagline:
-    "Senior fullstack engineer shipping production web and mobile platforms — with a lab-science origin story and an OMSCS research path.",
+    "Senior fullstack engineer working in TypeScript, React, React Native, .NET, Python, and cloud systems. I trained in medical lab science first, and I'm now doing a master's in computer science at Georgia Tech.",
   specialty:
-    "TypeScript, React, React Native, .NET, Python, and cloud systems — from multi-tenant portals to consumer apps and ML side projects.",
+    "I build web apps, mobile apps, and the occasional Pokémon card scanner.",
   lookingFor:
-    "Happy to talk about collaboration, research-adjacent engineering, or interesting product problems. Reach out anytime.",
+    "Have a project, a research idea, or a strange problem? Tell me about it. Cat photos are also welcome.",
   email: "kailee.hamre@gmail.com",
   github: "https://github.com/lee14k",
   githubUsername: "lee14k",
