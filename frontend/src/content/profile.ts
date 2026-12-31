@@ -3,6 +3,8 @@ export type RoleStackItem = {
   color: "pink" | "teal" | "orange";
 };
 
+export type BadgeArt = "box" | "cap" | "flask" | "fly";
+
 export const profile = {
   name: "Kailee Hamre",
   shortName: "Kailee",
@@ -24,10 +26,10 @@ export const profile = {
     { label: "DESIGNER", color: "teal" },
     { label: "CAT PERSON", color: "orange" },
   ] as RoleStackItem[],
-  stats: [
-    { value: "5+", label: "Years shipping" },
-    { value: "OMSCS", label: "Georgia Tech" },
-    { value: "MLS→SE", label: "Career pivot" },
-    { value: "1", label: "Published paper" },
-  ],
+  badges: [
+    { art: "box", title: "5+ years", detail: "of shipping software" },
+    { art: "cap", title: "Back in school", detail: "Master's in progress at Georgia Tech" },
+    { art: "flask", title: "Lab trained", detail: "Degree in medical laboratory science" },
+    { art: "fly", title: "Published", detail: "One paper, about fruit flies" },
+  ] as { art: BadgeArt; title: string; detail: string }[],
 };

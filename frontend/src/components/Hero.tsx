@@ -1,6 +1,7 @@
 import type { CSSProperties, MouseEvent } from "react";
 import { stickers } from "../assets/stickers";
 import { profile } from "../content/profile";
+import { Badges } from "./Badges";
 import styles from "./Hero.module.css";
 import { Sticker } from "./Sticker";
 
@@ -57,14 +58,7 @@ export function Hero() {
               LinkedIn ↗
             </a>
           </div>
-          <dl className={styles.stats}>
-            {profile.stats.map((stat) => (
-              <div key={stat.label}>
-                <dt>{stat.value}</dt>
-                <dd>{stat.label}</dd>
-              </div>
-            ))}
-          </dl>
+          <Badges />
         </div>
         <div className={styles.visual}>
           <Sticker
