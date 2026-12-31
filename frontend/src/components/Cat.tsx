@@ -1,10 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import styles from "./Cat.module.css";
-import { RUN, YARN_STRANDS } from "./catFrames";
+import { RUN } from "./catFrames";
 import { FAR_EAR, FRONT_LEG, HEAD, HIND_LEG, TAIL } from "./catShapes";
 
-/** Chase and run share the same drawings. Run plays them faster. */
-export type CatPose = "walk" | "chase" | "run" | "sit" | "swat";
+export type CatPose = "walk" | "run" | "sit" | "swat";
 
 const WALK_BODY =
   "M289 194C305 204 330 218 348 219C370 216 400 196 441 180C480 167 540 162 613 161C668 162 692 210 686 262C680 320 640 352 600 347C575 343 562 333 545 336C480 357 430 378 376 382C330 382 270 372 246 330L237 312L240 240Z";
@@ -137,7 +136,6 @@ const poses = {
     />
     </g>
   ),
-  chase: runCycle,
   run: runCycle,
 };
 
@@ -164,15 +162,6 @@ export function CatPeek({ happy }: { happy: boolean }) {
         <Layers far={<path d={far} />} near={<path d={near} />} face={<path d={whiskers} fill="#d94918" />} />
         {happy ? <path d={eye} fill="#fff" /> : <ellipse cx="136" cy="127" rx="6.5" ry="9" fill="#fff" />}
       </g>
-    </svg>
-  );
-}
-
-export function Yarn() {
-  return (
-    <svg className={styles.yarn} viewBox="-56 -56 112 112" aria-hidden="true">
-      <circle r="50" fill="#3395e4" stroke="#fff" strokeWidth="10" paintOrder="stroke" />
-      <path d={YARN_STRANDS} transform="scale(0.9)" fill="none" stroke="#257fc7" strokeWidth="5" strokeLinecap="round" />
     </svg>
   );
 }

@@ -97,11 +97,7 @@
   animation: reach 1.9s ease-in-out both;
 }
 
-/* One drawing at a time. The original animation holds each for 130ms. */
-.chase {
-  --beat: 130ms;
-}
-
+/* One drawing at a time. The original animation holds each for 130ms, but this cat is startled. */
 .run {
   --beat: 75ms;
 }
@@ -110,13 +106,6 @@
   visibility: hidden;
   animation: frame calc(var(--beat) * 7) step-end infinite;
   animation-delay: calc(var(--beat) * (var(--i) - 7));
-}
-
-.yarn {
-  display: block;
-  width: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 3px 3px rgba(26, 31, 22, 0.18));
 }
 
 @keyframes frame {

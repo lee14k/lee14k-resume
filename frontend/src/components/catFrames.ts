@@ -1,4 +1,4 @@
-// Traced from the Orange Cat Media run and yarn animations. Same scale as catShapes.ts, facing left.
+// Traced from the Orange Cat Media run animation. Same scale as catShapes.ts, facing left.
 
 export type RunFrame = { near: string; far: string; eye: string; whiskers: string };
 
@@ -47,6 +47,3 @@ export const RUN: RunFrame[] = [
     eye: "M159.7 137.5C160.3 137.2 161.3 137.2 161.8 136.8C165.1 134 165.3 127.1 162.8 123.8C161.7 122.5 160.7 122.4 159.4 121.8C158.7 122.3 157.8 122.4 157.1 123.1C155 125.4 154.6 133.5 156.7 135.8C157.7 136.8 158.7 137 159.7 137.5Z",
   },
 ];
-
-/** The strands on the yarn ball, a circle 100 across centred on 0 0. */
-export const YARN_STRANDS = "M-41.5 -23.6Q-16 -33 3.8 -47.2M-48.1 -4.7Q-12.3 -16 15.1 -43.4M-45.3 12.3Q-3.8 -4.7 26.4 -40.6M-40.6 26.4Q1.9 3.8 33 -37.7M-30.2 36.8Q7.5 11.3 36.8 -27.4M-17 44.3Q17 18.9 39.6 -20.8M-1.9 49.1Q28.3 26.4 47.2 -13.2M12.3 45.3Q30.2 33 42.5 18.9";

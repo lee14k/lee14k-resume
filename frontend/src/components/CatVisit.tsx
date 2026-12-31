@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { Cat, CatPeek, Yarn } from "./Cat";
+import { Cat, CatPeek } from "./Cat";
 import type { CatPose } from "./Cat";
-import { findLedge, findTargets, inTheWay, nudge, shove, tilt, tremble } from "./catTricks";
+import { findLedge, findTargets, nudge, shove, tremble } from "./catTricks";
 import type { Point, Target, Undo } from "./catTricks";
 import styles from "./CatVisit.module.css";
 
 /**
  * Quiet time before the cat shows up. Add ?cat to the address to see it after
- * 2 seconds, or ?cat=swat, ?cat=cursor, ?cat=chase or
- * ?cat=purr to pick what it does.
+ * 2 seconds, or ?cat=swat, ?cat=cursor or ?cat=purr
+ * to pick what it does.
  */
 const IDLE_MS = 25_000;
 const DEMO_IDLE_MS = 2_000;
@@ -20,10 +20,7 @@ const RUN_SPEED = 1000;
 /** Ignore the tiny drift some mice report while resting. */
 const MOVE_THRESHOLD_PX = 6;
 
-/** Yarn first, then the cat this many cat-lengths behind, as in the original animation. */
-const YARN_LEAD = 0.75;
-
-const TRICKS = ["swat", "cursor", "chase", "purr"] as const;
+const TRICKS = ["swat", "cursor", "purr"] as const;
 type Trick = (typeof TRICKS)[number];
 /** Where the outstretched paw is in the swat pose, as a share of the cat's width. */
 const PAW = { x: 0.9, y: 0.35 };
@@ -31,11 +28,10 @@ type Pose = CatPose | "peek" | "purr";
 
 /**
  * When a visitor stops moving for a while, the cat comes by to push things
- * over, chase yarn or purr. Any activity sends it off and puts everything back.
+ * over, bat at the cursor or purr. Any activity sends it off and puts everything back.
  */
 export function CatVisit() {
   const boxRef = useRef<HTMLDivElement>(null);
-  const yarnRef = useRef<HTMLDivElement>(null);
   const ledgeRef = useRef<HTMLDivElement>(null);
   const headRef = useRef<HTMLDivElement>(null);
   const [pose, setPose] = useState<Pose | null>(null);
@@ -50,9 +46,6 @@ export function CatVisit() {
     let visit: AbortController | null = null;
     let undo: Undo[] = [];
     let lastTrick: Trick | null = null;
-    /** Set while the cat runs, so a startled cat keeps going the same way. */
-    let heading: 1 | -1 | null = null;
-    let yarnRoll: Animation | null = null;
     let leaving = false;
     let lastX = -1;
     let lastY = -1;
@@ -155,44 +148,6 @@ export function CatVisit() {
       await travel(stop, start, y, WALK_SPEED, signal);
     }
 
-    /** Crosses the screen after the yarn, clipping things on the way, then back again. */
-    async function chase(targets: Target[], y: number, signal: AbortSignal) {
-      const box = boxRef.current!;
-      const yarn = yarnRef.current!;
-      const width = box.offsetWidth;
-      const size = yarn.offsetWidth;
-      const speed = width * 2.2;
-      const lead = width * YARN_LEAD;
-      const ground = y + box.offsetHeight - size;
-
-      for (const way of [1, -1] as const) {
-        heading = way;
-        const from = way === 1 ? -width - lead - size : innerWidth + lead + size;
-        const to = way === 1 ? innerWidth + 10 : -width - 10;
-        const ahead = way === 1 ? width + lead : -lead - size;
-        yarnRoll = yarn.animate(
-          [
-            { transform: `translate(${from + ahead}px, ${ground}px)` },
-            { transform: `translate(${to + ahead}px, ${ground}px)` },
-          ],
-          { duration: (Math.abs(to - from) / speed) * 1000, fill: "forwards" },
-        );
-        setFlip(way === -1);
-        setPose("chase");
-        if (way === 1) {
-          for (const target of inTheWay(targets, y, y + box.offsetHeight)) {
-            const reach = target.rect.left + Math.min(target.rect.width * 0.3, 120) - from - width;
-            const timer = setTimeout(() => undo.push(tilt(target, 0.8)), (reach / speed) * 1000);
-            signal.addEventListener("abort", () => clearTimeout(timer));
-          }
-        }
-        await travel(from, to, y, speed, signal);
-        setPose(null);
-        await wait(700, signal);
-      }
-      heading = null;
-    }
-
     /** Rises behind an edge, closes its eyes and purrs until the edge buzzes. */
     async function purr(navBottom: number, signal: AbortSignal) {
       const ledge = ledgeRef.current!;
@@ -252,7 +207,7 @@ export function CatVisit() {
         // Stand beside it, or walk along its top edge when it fills the screen.
         const beside = rect.left > width * 0.75;
         stopX = beside ? rect.left - width * 0.9 : rect.left + rect.width * 0.1;
-        floor = beside || trick === "chase" ? rect.bottom : rect.top + 8;
+        floor = beside ? rect.bottom : rect.top + 8;
       }
       let y = Math.min(Math.max(floor, navBottom + height + 8), innerHeight - 4) - height;
       if (trick === "cursor") y = pawLine;
@@ -260,8 +215,6 @@ export function CatVisit() {
       try {
         if (trick === "purr") {
           await purr(navBottom, signal);
-        } else if (trick === "chase") {
-          await chase(targets, y, signal);
         } else if (trick === "cursor" && cursor) {
           await swatCursor(cursor, y, signal);
         } else if (target?.kind === "graph") {
@@ -284,13 +237,11 @@ export function CatVisit() {
             fill: "forwards",
           }).finished;
         } else {
-          yarnRoll?.updatePlaybackRate(2.5);
           const x = box.getBoundingClientRect().left;
-          const right = heading ? heading === 1 : x + width / 2 > innerWidth / 2;
+          const right = x + width / 2 > innerWidth / 2;
           setFlip(!right);
           setPose("run");
           await travel(x, right ? innerWidth + 10 : -width - 10, y, RUN_SPEED);
-          heading = null;
         }
         leaving = false;
         setPose(null);
@@ -344,13 +295,6 @@ export function CatVisit() {
   const peeking = pose === "peek" || pose === "purr";
   return (
     <div data-pose={pose ?? "away"} aria-hidden="true">
-      <div ref={yarnRef} className={styles.yarn}>
-        <div className={styles.hop}>
-          <div className={styles.roll}>
-            <Yarn />
-          </div>
-        </div>
-      </div>
       <div ref={boxRef} className={styles.box}>
         {pose && !peeking ? (
           <div className={flip ? styles.flip : undefined}>

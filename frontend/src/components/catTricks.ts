@@ -92,12 +92,6 @@ export function shove(target: Target): Undo {
   return target.kind === "sticker" && Math.random() < FALL_CHANCE ? drop(target) : tilt(target);
 }
 
-/** Things a cat running along this strip would clip, innermost only. */
-export function inTheWay(targets: Target[], top: number, bottom: number): Target[] {
-  const hit = targets.filter((t) => t.kind !== "graph" && t.rect.top < bottom && t.rect.bottom > top);
-  return hit.filter((t) => !hit.some((other) => other !== t && t.el.contains(other.el)));
-}
-
 /** The faint buzz of something with a purring cat behind it. */
 export function tremble(el: HTMLElement): Undo {
   const buzz = el.animate([{ translate: "0 0" }, { translate: "0.9px 0.7px" }], {

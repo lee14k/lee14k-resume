@@ -1,6 +1,5 @@
 /* Never blocks a click: the cat only ever sits on top of the page. */
 .box,
-.yarn,
 .ledge {
   position: fixed;
   z-index: 15;
@@ -13,22 +12,6 @@
   width: clamp(136px, 19vw, 240px);
   aspect-ratio: 900 / 500;
   transform: translateX(-120%);
-}
-
-.yarn {
-  --size: clamp(22px, 2.9vw, 36px);
-  width: var(--size);
-  height: var(--size);
-  transform: translateX(-300%);
-}
-
-/* Four drawings per bounce in the original, at 130ms each. */
-.hop {
-  animation: hop 260ms cubic-bezier(0.2, 0.6, 0.5, 1) infinite alternate;
-}
-
-.roll {
-  animation: roll 700ms linear infinite;
 }
 
 /* The bottom edge of this box lines up with whatever the cat is behind. */
@@ -50,18 +33,6 @@
 
 .flip {
   transform: scaleX(-1);
-}
-
-@keyframes hop {
-  to {
-    transform: translateY(-330%);
-  }
-}
-
-@keyframes roll {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 @keyframes purr {
