@@ -1,4 +1,5 @@
 import bayviewMotel from "../assets/projects/bayview-motel.webp";
+import loopmaker from "../assets/projects/loopmaker.webp";
 import mathPatch from "../assets/projects/math-patch.webp";
 import miTrails from "../assets/projects/mi-trails.webp";
 import pokemonScanner from "../assets/projects/pokemon-scanner.webp";
@@ -22,6 +23,24 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    id: "loopmaker",
+    title: "Loopmaker",
+    year: "2026",
+    tags: ["React", "TypeScript", "MapLibre", "FastAPI", "PostgreSQL"],
+    summary:
+      "Map maker for small tourism boards in Michigan's central Upper Peninsula. Pick a theme or your own places, and it plans a driving or walking loop on real roads, then makes a print-ready 18 × 24 inch poster and a phone page with directions. Map data from Overture Maps Foundation and OpenStreetMap contributors.",
+    links: [
+      { label: "Live app", href: "https://loopmaker.up.railway.app/" },
+      { label: "Sample map", href: "https://loopmaker.up.railway.app/t/hiawatha" },
+    ],
+    image: {
+      src: loopmaker,
+      alt: "Loopmaker start page: a nine-stop driving loop on a map, with the finished Hiawatha Forest Loop poster beside it",
+    },
+    featured: true,
+    kind: "side",
+  },
   {
     id: "mi-trails",
     title: "MI Trails: Michigan Trailhead",
